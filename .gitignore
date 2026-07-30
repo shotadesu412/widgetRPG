@@ -22,3 +22,6 @@ Tools/AssetPipeline/__pycache__/
 Tools/AssetPipeline/**/__pycache__/
 Tools/AssetPipeline/output/
 Tools/AssetPipeline/input/*/*.png
+
+# 購入したアセットパックの原本(再配布不可のためコミットしない)
+*.zip

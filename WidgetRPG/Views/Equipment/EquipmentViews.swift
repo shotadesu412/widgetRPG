@@ -161,17 +161,8 @@ struct EquipCard: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .padding(.horizontal, 2)
-        .background(
-            RoundedRectangle(cornerRadius: 10)
-                .fill(Palette.background)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(equipped ? Palette.accent : Palette.panelBorder,
-                                lineWidth: equipped ? 1.5 : 1)
-                )
-        )
+        .padding(.vertical, 2)
+        .pixelCardStyle(selected: equipped)
         .overlay(alignment: .topTrailing) {
             if equipped {
                 Text("E")
