@@ -179,10 +179,30 @@ struct CrackShape: Shape {
 /// レア度の星表示
 struct StarsView: View {
     let rarity: Rarity
+    /// 星1個の高さ(pt)。素材は 18x15 なので整数倍に丸めて描く
+    var height: CGFloat = 10
+
+    /// 最大3つぶんを並べ、足りないぶんは空の星にする
+    private var filled: Int {
+        switch rarity {
+        case .star1: 1
+        case .star2: 2
+        case .star3: 3
+        }
+    }
 
     var body: some View {
-        Text(rarity.stars)
-            .font(.caption2)
-            .foregroundStyle(Palette.rarityColor(rarity))
+        if UITheme.panelStyle == .assetPack {
+            HStack(spacing: 1) {
+                ForEach(0..<3, id: \.self) { i in
+                    PixelArtImage(name: i < filled ? "ui_pack_star_full" : "ui_pack_star_empty",
+                                  targetWidth: height * 18 / 15)
+                }
+            }
+        } else {
+            Text(rarity.stars)
+                .font(.caption2)
+                .foregroundStyle(Palette.rarityColor(rarity))
+        }
     }
 }

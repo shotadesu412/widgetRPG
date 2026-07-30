@@ -104,16 +104,10 @@ struct UpgradeButton: View {
                 .foregroundStyle(Palette.textSecondary)
             Spacer()
             if canUpgrade {
-                Button(action: action) {
-                    Text("強化する(素材×\(cost))")
-                        .font(.caption2.bold())
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(affordable ? Palette.accent : Palette.panelBorder))
-                        .foregroundStyle(affordable ? Palette.background : Palette.textSecondary)
-                }
-                .buttonStyle(.plain)
-                .disabled(!affordable)
+                Button("強化する(素材×\(cost))", action: action)
+                    .buttonStyle(PixelButtonStyle())
+                    .opacity(affordable ? 1 : 0.5)
+                    .disabled(!affordable)
             } else {
                 Text("強化済み")
                     .font(.caption2)

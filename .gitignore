@@ -28,3 +28,4 @@ Tools/AssetPipeline/input/*/*.png
 
 # 購入アセットパックの展開先(閲覧用。再配布不可のためコミットしない)
 Tools/AssetPacks/
+__pycache__/

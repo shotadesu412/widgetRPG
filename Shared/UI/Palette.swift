@@ -4,8 +4,9 @@ import SwiftUI
 enum Palette {
     static let background = Color(red: 0.08, green: 0.09, blue: 0.13)
     static let panel = Color(red: 0.13, green: 0.14, blue: 0.20)
-    static let panelBorder = Color(red: 0.25, green: 0.26, blue: 0.34)
-    static let accent = Color(red: 0.79, green: 0.66, blue: 0.42) // 見出しの金
+    static let panelBorder = Color(red: 0.20, green: 0.34, blue: 0.44)
+    /// 見出し・強調のシアン。アセットパック(Blue テーマ)の枠線 #00DCFF に合わせている
+    static let accent = Color(red: 0.00, green: 0.86, blue: 1.00)
     static let textPrimary = Color(red: 0.92, green: 0.91, blue: 0.88)
     static let textSecondary = Color(red: 0.62, green: 0.63, blue: 0.68)
     static let danger = Color(red: 0.85, green: 0.30, blue: 0.30)
@@ -73,22 +74,55 @@ enum UIPack {
             .interpolation(.none)
     }
 
-    static let panelCap = EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3)
-    static let frameCap = EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16)
-    static let cardCap  = EdgeInsets(top: 4, leading: 3, bottom: 3, trailing: 3)
-    static let slotCap  = EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
-    /// GridPanelFrame は枠の厚みが実測 4px。cap を小さくすると枠が伸びて潰れる
+    // cap はすべて実測値。目分量で決めると角が引き伸ばされて潰れる
+    /// PanelOutlined: 1px の黒縁 + 1px のシアン線 + 角丸 → 3
+    static let panelCap  = EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3)
+    /// Card: 上だけ 3px、他は 2px
+    static let cardCap   = EdgeInsets(top: 4, leading: 3, bottom: 3, trailing: 3)
+    /// GridPanelInner: 1px 枠
+    static let slotCap   = EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
+    /// GridPanelFrame: 枠の実厚 4px。小さくすると枠が伸びて太い帯になる
     static let slotFrameCap = EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)
+    /// ButtonA: 2px 枠 + 角丸。
+    /// 注意: このパックの Unpressed/Pressed は**全テーマ共通のグレー**で、
+    /// テーマ色が乗るのは Highlighted/Press だけ。青い見た目にするため
+    /// 素の状態に Highlighted、押下に Pressed(グレー=沈んで見える)を使っている
+    static let buttonCap = EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3)
 
-    /// 通常のパネル(細い金枠+暗い下地)
+    /// 通常のパネル(シアンの細枠+暗い下地)
     static var panel: some View { nineSlice("ui_pack_panel", cap: panelCap) }
-    /// 強調用の額縁(中央が透明なので下地を敷いて使う)
-    static var frame: some View { nineSlice("ui_pack_frame", cap: frameCap) }
     /// 一覧のカード(横4列グリッド用)
     static var card: some View { nineSlice("ui_pack_card", cap: cardCap) }
     /// 装備・持ち物のスロット
-    static func slot(active: Bool = true) -> some View {
-        nineSlice(active ? "ui_pack_slot" : "ui_pack_slot_inactive", cap: slotCap)
+    static var slot: some View { nineSlice("ui_pack_slot", cap: slotCap) }
+    /// 選択中を示す枠(中央が透明。塗り潰しの GridPanel だと下地の暗さが飛ぶ)
+    static var slotFrame: some View { nineSlice("ui_pack_slot_frame", cap: slotFrameCap) }
+    /// ボタン
+    static func button(pressed: Bool) -> some View {
+        nineSlice(pressed ? "ui_pack_button_pressed" : "ui_pack_button", cap: buttonCap)
+    }
+}
+
+/// パックのボタン絵を使うボタンスタイル。
+/// `.buttonStyle(PixelButtonStyle())` で適用する。
+/// アセットパック以外のテーマでは従来のカプセル型で描く
+struct PixelButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        let label = configuration.label
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(configuration.isPressed ? Palette.textSecondary : Palette.textPrimary)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 9)
+
+        switch UITheme.panelStyle {
+        case .assetPack:
+            label.background(UIPack.button(pressed: configuration.isPressed))
+        case .legacyFrame, .rounded:
+            label.background(
+                Capsule().fill(configuration.isPressed ? Palette.accent : Palette.panel)
+                    .overlay(Capsule().stroke(Palette.panelBorder, lineWidth: 1))
+            )
+        }
     }
 }
 
@@ -141,10 +175,7 @@ struct PixelCardBackground: ViewModifier {
                 .padding(6)
                 .background(UIPack.card)
                 .overlay(
-                    selected
-                    ? UIPack.nineSlice("ui_pack_slot_frame", cap: UIPack.slotFrameCap)
-                        .allowsHitTesting(false)
-                    : nil
+                    selected ? UIPack.slotFrame.allowsHitTesting(false) : nil
                 )
         case .legacyFrame, .rounded:
             content

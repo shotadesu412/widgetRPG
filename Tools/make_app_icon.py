@@ -6,9 +6,9 @@ SPR = Path("/Users/shota/Projects/WidgetRPG_new/Shared/Sprites.xcassets")
 OUT = Path("/Users/shota/Projects/WidgetRPG_new/WidgetRPG/Assets.xcassets/AppIcon.appiconset/AppIcon.png")
 S = 1024
 
-# 背景: 村の夜空に合わせた紫→紺の放射グラデーション。
+# 背景: UIのシアン(#00DCFF)に合わせた青→紺の放射グラデーション。
 # 剣士が暗色なので、中央を明るくしてシルエットを浮かせる
-CENTER, EDGE = (92, 68, 140), (13, 15, 26)
+CENTER, EDGE = (28, 92, 150), (9, 16, 32)
 icon = Image.new("RGB", (S, S))
 px = icon.load()
 cx = cy = (S - 1) / 2
@@ -34,11 +34,11 @@ icon.paste(sh.filter(ImageFilter.GaussianBlur(S//55)), (0, 0), sh.filter(ImageFi
 icon.paste(sprite, ((S - sprite.width) // 2, (S - sprite.height) // 2), sprite)
 
 # 金の内枠(iOS の角丸マスクに食われないよう内側へ)
-GOLD = (206, 173, 110)
+ACCENT = (0, 220, 255)   # UI の枠線と同じシアン
 inset, thick = S // 13, max(4, S // 128)
 ov = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 ImageDraw.Draw(ov).rectangle([inset, inset, S - 1 - inset, S - 1 - inset],
-                             outline=GOLD + (255,), width=thick)
+                             outline=ACCENT + (255,), width=thick)
 icon.paste(ov, (0, 0), ov)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
