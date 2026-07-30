@@ -25,3 +25,6 @@ Tools/AssetPipeline/input/*/*.png
 
 # 購入したアセットパックの原本(再配布不可のためコミットしない)
 *.zip
+
+# 購入アセットパックの展開先(閲覧用。再配布不可のためコミットしない)
+Tools/AssetPacks/
