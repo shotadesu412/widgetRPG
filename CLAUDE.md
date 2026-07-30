@@ -247,7 +247,7 @@ background_remover → noise → isolate → trim → resize → repair → grou
 | 敵 | なし | 13体 |
 | 建物・背景 | 拠点テント・ショップ・ギルド(+人影)・背景 | — |
 | UI | ドット絵フレーム | — |
-| アプリアイコン | **なし** | 1 |
+| アプリアイコン | 剣士+金枠(`Tools/AssetPipeline` 外・生成スクリプトは未管理) | 1 |
 | BGM・効果音 | **なし** | — |
 
 命名規則: `<spriteKey>_<state>_<frame>`(例 `swordsman_idle_0`)。
