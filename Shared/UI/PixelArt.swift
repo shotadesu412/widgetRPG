@@ -179,8 +179,9 @@ struct CrackShape: Shape {
 /// レア度の星表示
 struct StarsView: View {
     let rarity: Rarity
-    /// 星1個の高さ(pt)。素材は 18x15 なので整数倍に丸めて描く
-    var height: CGFloat = 10
+    /// 星1個の幅(pt)。素材は 18x15 を2倍(36x30)で取り込んでいるので、
+    /// PixelArtImage 側で 1ドット=整数px になるよう丸められる
+    var starWidth: CGFloat = 12
 
     /// 最大3つぶんを並べ、足りないぶんは空の星にする
     private var filled: Int {
@@ -196,7 +197,7 @@ struct StarsView: View {
             HStack(spacing: 1) {
                 ForEach(0..<3, id: \.self) { i in
                     PixelArtImage(name: i < filled ? "ui_pack_star_full" : "ui_pack_star_empty",
-                                  targetWidth: height * 18 / 15)
+                                  targetWidth: starWidth)
                 }
             }
         } else {

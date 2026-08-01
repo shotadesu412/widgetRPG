@@ -54,16 +54,11 @@ struct CharacterDetailView: View {
                         let stones = job.usesElementStone ? game.data.stoneCount(job.element) : game.data.totalStones
                         let stoneLabel = job.usesElementStone ? "\(job.element.label)の石" : "属性石(種類問わず)"
                         let affordable = stones >= cost
-                        Button {
+                        Button("進化する(\(stoneLabel)×\(cost) / 所持\(stones))") {
                             game.evolve(character)
-                        } label: {
-                            Text("進化する(\(stoneLabel)×\(cost) / 所持\(stones))")
-                                .font(.subheadline.bold())
-                                .padding(.horizontal, 24)
-                                .padding(.vertical, 8)
-                                .background(Capsule().fill(affordable ? Palette.accent : Palette.panelBorder))
-                                .foregroundStyle(affordable ? Palette.background : Palette.textSecondary)
                         }
+                        .buttonStyle(PixelButtonStyle())
+                        .opacity(affordable ? 1 : 0.5)
                         .disabled(!affordable)
                     } else if character.stage < job.maxStage,
                               let required = CharacterProgression.requiredEvolutionLevel(forStage: character.stage) {

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// 暗めのダークファンタジー基調の配色(参考画像の紺+金)
+/// 暗めのダークファンタジー基調の配色(紺 + シアン)。
+/// 強調色は購入UIパック(Blue テーマ)の枠線 #00DCFF に合わせている
 enum Palette {
     static let background = Color(red: 0.08, green: 0.09, blue: 0.13)
     static let panel = Color(red: 0.13, green: 0.14, blue: 0.20)
@@ -47,7 +48,7 @@ enum Palette {
 enum UITheme {
     /// パネルの見た目。困ったらここを `.legacyFrame` か `.rounded` に戻す
     enum PanelStyle {
-        case assetPack   // 購入アセット(Pixel UI & HUD / Gold)
+        case assetPack   // 購入アセット(Pixel UI & HUD / Blue)
         case legacyFrame // 自前で切り出した ui_frame
         case rounded     // 素の角丸パネル
     }
@@ -60,37 +61,47 @@ enum UITheme {
     static var usePixelPanelFrame: Bool { panelStyle != .rounded }
 }
 
-// MARK: - 購入アセット(Pixel UI & HUD)の 9-slice 定義
+// MARK: - 購入アセット(Pixel UI & HUD / Blue)の 9-slice 定義
 //
-// アセットは 1px = 1ドットで保存されている。SwiftUI の resizable(capInsets:) は
-// ポイント単位で伸縮するため、**必ず interpolation(.none) を付けて**
-// ドットがぼけないようにする(既存の ui_frame にも同じ問題があった)。
+// 素材は `Tools/import_ui_pack.py` が **整数倍(x2)にプリスケールして**取り込む。
+// パックは 1px=1ドットなので、そのまま置くと枠1pxの素材が画面上で 1pt の
+// 髪の毛のような線になってしまう。先に2倍しておくことで 1ドット=2pt になり、
+// 枠が見える太さになる(NEAREST 拡大なのでドットは崩れない)。
+//
+// したがって **ここの cap も2倍した値**を書く。取り込み倍率を変えたら
+// import_ui_pack.py の scale と両方を直すこと。
+// resizable(capInsets:) はポイント単位で伸縮するため、interpolation(.none) を
+// 必ず付けてドットのぼけを防ぐ。
 enum UIPack {
-    /// 素材ごとの 9-slice の固定幅(実測値)。
-    /// Panel は 1px 枠+2px の角の陰影なので 3、Frame は 16px の額縁
     static func nineSlice(_ name: String, cap: EdgeInsets) -> some View {
         Image(name)
             .resizable(capInsets: cap, resizingMode: .stretch)
             .interpolation(.none)
     }
 
-    // cap はすべて実測値。目分量で決めると角が引き伸ばされて潰れる
-    /// PanelOutlined: 1px の黒縁 + 1px のシアン線 + 角丸 → 3
-    static let panelCap  = EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3)
-    /// Card: 上だけ 3px、他は 2px
-    static let cardCap   = EdgeInsets(top: 4, leading: 3, bottom: 3, trailing: 3)
-    /// GridPanelInner: 1px 枠
-    static let slotCap   = EdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
-    /// GridPanelFrame: 枠の実厚 4px。小さくすると枠が伸びて太い帯になる
-    static let slotFrameCap = EdgeInsets(top: 4, leading: 4, bottom: 4, trailing: 4)
-    /// ButtonA: 2px 枠 + 角丸。
-    /// 注意: このパックの Unpressed/Pressed は**全テーマ共通のグレー**で、
-    /// テーマ色が乗るのは Highlighted/Press だけ。青い見た目にするため
-    /// 素の状態に Highlighted、押下に Pressed(グレー=沈んで見える)を使っている
-    static let buttonCap = EdgeInsets(top: 3, leading: 3, bottom: 3, trailing: 3)
+    private static func inset(_ v: CGFloat) -> EdgeInsets {
+        EdgeInsets(top: v, leading: v, bottom: v, trailing: v)
+    }
 
-    /// 通常のパネル(シアンの細枠+暗い下地)
+    // cap はすべて実測値の2倍。目分量で決めると角が引き伸ばされて潰れる
+    /// PanelLarge: 2px のシアン枠 + 角丸(実測3) → 6
+    static let panelCap     = inset(6)
+    /// Card: 上だけ3px、他は2px(実測)→ 上8/他6
+    static let cardCap      = EdgeInsets(top: 8, leading: 6, bottom: 6, trailing: 6)
+    /// GridPanelInner: 1px 枠(実測2)→ 4
+    static let slotCap      = inset(4)
+    /// GridPanelFrame: 枠の実厚 4px → 8。小さくすると枠が伸びて太い帯になる
+    static let slotFrameCap = inset(8)
+    /// ButtonA: 2px 枠 + 角丸(実測3)→ 6
+    static let buttonCap    = inset(6)
+    /// BossBarABackground: 横の実測4 + 角丸 → 10。
+    /// 高さ16pt しかないので縦は伸ばさない(上下 cap 0)
+    static let barCap       = EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10)
+
+    /// 通常のパネル(太めのシアン枠)
     static var panel: some View { nineSlice("ui_pack_panel", cap: panelCap) }
+    /// 細枠のパネル(枠を細くしたいときの差し替え先)
+    static var panelThin: some View { nineSlice("ui_pack_panel_thin", cap: panelCap) }
     /// 一覧のカード(横4列グリッド用)
     static var card: some View { nineSlice("ui_pack_card", cap: cardCap) }
     /// 装備・持ち物のスロット
@@ -101,6 +112,80 @@ enum UIPack {
     static func button(pressed: Bool) -> some View {
         nineSlice(pressed ? "ui_pack_button_pressed" : "ui_pack_button", cap: buttonCap)
     }
+    /// バーの下地(溝)
+    static var barBackground: some View { nineSlice("ui_pack_bar_bg", cap: barCap) }
+}
+
+/// 2択以上の切り替え(標準の segmented Picker の置き換え)。
+/// 選択中はシアン枠のパネル、非選択は同じ絵を沈ませて表す。
+/// アセットパック以外のテーマでは従来のカプセル型で描く。
+struct PixelSegmentedControl<T: Hashable>: View {
+    @Binding var selection: T
+    let items: [(value: T, label: String)]
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(items, id: \.value) { item in
+                let selected = item.value == selection
+                Button { selection = item.value } label: {
+                    Text(item.label)
+                        .font(.system(size: 14, weight: selected ? .bold : .regular))
+                        .foregroundStyle(selected ? Palette.accent : Palette.textSecondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(background(selected: selected))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func background(selected: Bool) -> some View {
+        switch UITheme.panelStyle {
+        case .assetPack:
+            // タブ素材(TabTop)は上向き専用で下辺が開いているため、
+            // 横並びの切り替えには四辺が閉じたパネルを使う。
+            // 選択中だけシアン枠、非選択は沈ませる
+            UIPack.panelThin.opacity(selected ? 1 : 0.35)
+        case .legacyFrame, .rounded:
+            Capsule().fill(selected ? Palette.panel : Palette.background)
+                .overlay(Capsule().stroke(
+                    selected ? Palette.accent : Palette.panelBorder, lineWidth: 1))
+        }
+    }
+}
+
+/// HP・経験値などの値バー。
+/// パックの下地(溝)の内側を色で塗る2層構成。素材の塗り(Fill)は幅が固定で
+/// 伸ばすと目盛りがずれるため、塗りは単色にして下地だけ素材を使う。
+struct PixelValueBar: View {
+    /// 0...1
+    var value: Double
+    var color: Color = Palette.hpGreen
+    var height: CGFloat = 14
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                if UITheme.panelStyle == .assetPack {
+                    UIPack.barBackground
+                    Rectangle()
+                        .fill(color)
+                        .frame(width: max(0, geo.size.width - 8) * clamped)
+                        .frame(height: height * 0.4)
+                        .offset(x: 4)
+                } else {
+                    Capsule().fill(Palette.panel)
+                    Capsule().fill(color)
+                        .frame(width: geo.size.width * clamped)
+                }
+            }
+        }
+        .frame(height: height)
+    }
+
+    private var clamped: Double { min(max(value, 0), 1) }
 }
 
 /// パックのボタン絵を使うボタンスタイル。
@@ -131,9 +216,9 @@ struct PanelBackground: ViewModifier {
     func body(content: Content) -> some View {
         switch UITheme.panelStyle {
         case .assetPack:
-            // 購入アセットの細枠パネル。枠が1px なので余白は控えめでよい
+            // 枠が 4pt ぶんあるので、文字が枠に近づきすぎないよう余白を広めに取る
             content
-                .padding(12)
+                .padding(16)
                 .background(UIPack.panel)
         case .legacyFrame:
             // 自前フレーム: 9-slice(四隅の宝石は固定、辺と内側を伸縮)
@@ -169,11 +254,12 @@ struct PixelCardBackground: ViewModifier {
     func body(content: Content) -> some View {
         switch UITheme.panelStyle {
         case .assetPack:
-            // 装備中は中央が透明な枠(GridPanelFrame)を重ねる。
-            // 塗り潰しの GridPanel を重ねると下地の暗さが飛んでしまう
+            // 一覧のマスは小さいので、パネルより枠の細い panel_thin を下地にする。
+            // 装備中は中央が透明な枠(GridPanelFrame)を重ねる
+            // (塗り潰しの GridPanel を重ねると下地の暗さが飛んでしまう)
             content
-                .padding(6)
-                .background(UIPack.card)
+                .padding(8)
+                .background(UIPack.panelThin)
                 .overlay(
                     selected ? UIPack.slotFrame.allowsHitTesting(false) : nil
                 )

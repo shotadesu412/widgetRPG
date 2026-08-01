@@ -43,12 +43,9 @@ struct EquipmentGridView: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Picker("種別", selection: $category) {
-                ForEach(EquipCategory.allCases) { c in
-                    Text(c.label).tag(c)
-                }
-            }
-            .pickerStyle(.segmented)
+            PixelSegmentedControl(
+                selection: $category,
+                items: EquipCategory.allCases.map { ($0, $0.label) })
 
             if let target {
                 Text("タップで\(target.displayName)に装備(装備中をタップで外す)/ 長押しで詳細")
@@ -161,7 +158,7 @@ struct EquipCard: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 2)
+        .padding(.vertical, 4)
         .pixelCardStyle(selected: equipped)
         .overlay(alignment: .topTrailing) {
             if equipped {
@@ -170,7 +167,8 @@ struct EquipCard: View {
                     .padding(3)
                     .background(Circle().fill(Palette.accent))
                     .foregroundStyle(Palette.background)
-                    .offset(x: 3, y: -3)
+                    // 枠の外に出すと隣のマスに被るので、枠の内側に収める
+                    .offset(x: -2, y: 2)
             }
         }
     }

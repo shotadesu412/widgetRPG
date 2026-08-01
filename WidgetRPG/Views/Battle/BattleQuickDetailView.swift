@@ -14,13 +14,11 @@ struct BattleQuickDetailView: View {
     var body: some View {
         VStack(spacing: 14) {
             // メインキャラ/オトモ切り替え(味方をタブで選択)
-            Picker("対象", selection: $selectedID) {
-                ForEach(allies) { unit in
-                    Text(unit.isMainCharacter ? "メイン: \(unit.name)" : unit.name)
-                        .tag(unit.id)
-                }
-            }
-            .pickerStyle(.segmented)
+            PixelSegmentedControl(
+                selection: $selectedID,
+                items: allies.map {
+                    ($0.id, $0.isMainCharacter ? "メイン: \($0.name)" : $0.name)
+                })
 
             if let unit = selected {
                 ScrollView {
