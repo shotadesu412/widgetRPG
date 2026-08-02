@@ -34,7 +34,11 @@ struct RootView: View {
     @ViewBuilder
     private var content: some View {
         if UITheme.panelStyle == .assetPack {
-            // 自前のタブバー(標準 TabView はブラー背景がドット絵の中で浮くため)
+            // 自前のタブバー(標準 TabView はブラー背景がドット絵の中で浮くため)。
+            //
+            // 各画面は NavigationStack を持っており、NavigationStack は safe area を
+            // 張り直すため、ここで safeAreaInset を付けても中の ScrollView には
+            // 伝わらない。そこで**画面側に下余白を直接与えて**バーに隠れないようにする。
             VStack(spacing: 0) {
                 ZStack {
                     switch selection {

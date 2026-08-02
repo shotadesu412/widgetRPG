@@ -25,19 +25,34 @@ struct DungeonListView: View {
 
     var body: some View {
         let unlocked = DungeonCatalog.unlocked(mainProgress: game.data.mainProgress)
-        List {
-            ForEach(DungeonKind.allCases) { kind in
-                let dungeons = unlocked.filter { $0.kind == kind }
-                if !dungeons.isEmpty {
-                    Section(kind.label) {
-                        ForEach(dungeons) { dungeon in
-                            DungeonRow(dungeon: dungeon)
+        // 標準 List のグループ背景は他画面のドット絵パネルと馴染まないため、
+        // 種別ごとに panelStyle のパネルへまとめる
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(DungeonKind.allCases) { kind in
+                    let dungeons = unlocked.filter { $0.kind == kind }
+                    if !dungeons.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(kind.label)
+                                .font(.headline)
+                                .foregroundStyle(Palette.accent)
+                            ForEach(Array(dungeons.enumerated()), id: \.element.id) { index, dungeon in
+                                if index > 0 {
+                                    Divider().overlay(Palette.panelBorder)
+                                }
+                                DungeonRow(dungeon: dungeon)
+                            }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .panelStyle()
                     }
                 }
             }
+            .padding(.horizontal, 12)
+            // NavigationStack が safe area を張り直すため RootView の
+            // タブバーぶんが伝わらない。最後の項目が隠れないよう自前で確保する
+            .padding(.bottom, 40)
         }
-        .scrollContentBackground(.hidden)
     }
 }
 
@@ -66,8 +81,13 @@ struct DungeonRow: View {
                     .font(.caption.bold())
                     .foregroundStyle(Palette.accent)
             }
+            // List をやめたので行全体が当たり判定になるよう明示する
+            // (Spacer 部分は指定しないとタップが抜ける)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
         }
-        .listRowBackground(Palette.panel)
+        .buttonStyle(.plain)
     }
 
     private var subtitle: String {

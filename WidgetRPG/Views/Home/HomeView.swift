@@ -358,8 +358,8 @@ struct GuildSection: View {
                                     .foregroundStyle(Palette.accent)
                             }
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 8)
-                            .background(RoundedRectangle(cornerRadius: 8).fill(Palette.background))
+                            .padding(.vertical, 2)
+                            .pixelCardStyle()
                         }
                         .buttonStyle(.plain)
                     }
