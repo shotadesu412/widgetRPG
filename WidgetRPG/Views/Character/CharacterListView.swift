@@ -65,15 +65,7 @@ struct CharacterCard: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 3)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Palette.panel)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(Palette.panelBorder, lineWidth: 1)
-                )
-        )
+        .padding(.vertical, 4)
+        .pixelCardStyle()
     }
 }

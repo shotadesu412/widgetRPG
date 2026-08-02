@@ -167,17 +167,8 @@ private struct PartyCard: View {
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 3)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Palette.background)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(selected ? Palette.accent : Palette.panelBorder,
-                                lineWidth: selected ? 2 : 1)
-                )
-        )
+        .padding(.vertical, 4)
+        .pixelCardStyle(selected: selected)
         .overlay(alignment: .topTrailing) {
             if selected {
                 Image(systemName: "checkmark")
