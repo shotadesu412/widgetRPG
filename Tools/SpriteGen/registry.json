@@ -1,0 +1,527 @@
+{
+ "_comment": "生成の説明文の元データ。被写体だけを書く(Retro Diffusionは'pixel art'やサイズを文に書かない)。facing right は生成時に末尾へ付く",
+ "defaults": {
+  "model": "rd_core__default",
+  "size": 64,
+  "human_tail": "standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+  "monster_tail": "full body, facing right"
+ },
+ "existing_old_assets": [
+  "swordsman",
+  "mage",
+  "akuma",
+  "angel"
+ ],
+ "entries": [
+  {
+   "id": "swordsman",
+   "kind": "job",
+   "prompt": "fantasy RPG swordsman knight, steel armor with blue cape, helmet visor down hiding the face in dark shadow, no facial features, longsword and round shield, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "sage",
+   "kind": "job",
+   "prompt": "fantasy RPG sage, long white and gold robe, deep hood with face veiled in shadow, no facial features, holding a tall staff, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "berserker",
+   "kind": "job",
+   "prompt": "fantasy RPG barbarian berserker, bare muscular torso with fur mantle, horned helmet covering the face in shadow, no facial features, huge battle axe, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "mage",
+   "kind": "job",
+   "prompt": "fantasy RPG wizard, deep purple robe, wide pointed hat brim hiding the face in dark shadow, no facial features, glowing crystal staff, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "archer",
+   "kind": "job",
+   "prompt": "fantasy RPG archer, green hood pulled low completely hiding the face in dark shadow, no facial features, holding a bow, quiver on back, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "monk",
+   "kind": "job",
+   "prompt": "fantasy RPG martial artist monk, orange gi, bandaged fists, cloth mask and headband hiding the face, no facial features, fighting stance, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "oni",
+   "kind": "job",
+   "prompt": "fantasy RPG oni warrior, red skin armor, wearing a fearsome oni mask with two horns hiding the face, no facial features, iron spiked club, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "samurai",
+   "kind": "job",
+   "prompt": "fantasy RPG samurai, red and dark armor, kabuto helmet with crest and full mask covering the face in shadow, no facial features, katana at hip, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "ninja",
+   "kind": "job",
+   "prompt": "fantasy RPG ninja, dark navy outfit with red scarf, face fully covered by mask and hood in shadow, no facial features, short blade on back, crouched ready pose, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "assassin",
+   "kind": "job",
+   "prompt": "fantasy RPG assassin, black leather hooded cloak, face hidden by deep hood and scarf, no facial features, twin daggers, crouched low, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "slot_machine",
+   "kind": "job",
+   "prompt": "living slot machine character, humanoid arcade cabinet body with spinning reels showing lucky sevens, lever arm, glowing colorful lights, gold and red, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "beast_master",
+   "kind": "job",
+   "prompt": "fantasy RPG beast master, fur-trimmed leather outfit with feathers, animal skull mask hiding the face, no facial features, coiled whip and horn, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "time_keeper",
+   "kind": "job",
+   "prompt": "fantasy RPG time keeper, long coat with clock gears, hood hiding the face, no facial features, hourglass staff, brass and teal colors, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "zombie",
+   "kind": "job",
+   "prompt": "fantasy RPG zombie, ragged torn clothes, gray-green rotting skin, glowing eyes, hunched posture, arms hanging forward, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "monster_tamer",
+   "kind": "job",
+   "prompt": "fantasy RPG monster tamer, explorer outfit with large goggles and scarf covering the face, no facial features, egg satchel, holding a rope, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "professor",
+   "kind": "job",
+   "prompt": "fantasy RPG professor scientist, white lab coat, big round goggles and mask hiding the face, no facial features, clipboard and flask, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "explorer",
+   "kind": "job",
+   "prompt": "fantasy RPG explorer adventurer, wide safari hat brim shadowing the face, scarf over mouth, no facial features, big backpack, lantern, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "miner",
+   "kind": "job",
+   "prompt": "fantasy RPG miner, yellow hard hat with lamp, dust mask covering the face, no facial features, overalls, pickaxe, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "thief",
+   "kind": "job",
+   "prompt": "fantasy RPG thief, green hooded cloak, bandana mask covering the face, no facial features, loot sack on shoulder, dagger, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "trainer",
+   "kind": "job",
+   "prompt": "fantasy RPG monster trainer coach, orange jacket, cap pulled low and scarf hiding the face, no facial features, whistle and clipboard, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "angel",
+   "kind": "job",
+   "prompt": "fantasy RPG angel, white hooded robe with golden trim, large white wings, face in dark shadow, no facial features, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+   "size": 64
+  },
+  {
+   "id": "akuma",
+   "kind": "job",
+   "prompt": "fantasy RPG demon, dark purple skin, black bat wings, curved horns, glowing red eyes, tattered cape, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "balloon",
+   "kind": "otomo",
+   "name": "風船",
+   "category": "special",
+   "element": "electric",
+   "prompt": "cute floating balloon creature, round red balloon body with string tail and a small face of two glowing eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "slime",
+   "kind": "otomo",
+   "name": "スライム",
+   "category": "special",
+   "element": "water",
+   "prompt": "slime monster, translucent blue blob body, glossy highlights, two glowing eyes, small drip, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "dog",
+   "kind": "otomo",
+   "name": "犬",
+   "category": "ground",
+   "element": "fire",
+   "prompt": "loyal dog pet monster, brown fur, floppy ears, glowing eyes, sitting, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "cat",
+   "kind": "otomo",
+   "name": "猫",
+   "category": "ground",
+   "element": "dark",
+   "prompt": "black cat pet monster, sleek body, long tail, glowing yellow eyes, sitting, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "wolf",
+   "kind": "otomo",
+   "name": "狼",
+   "category": "ground",
+   "element": "dark",
+   "prompt": "wolf monster, gray fur, sharp fangs, glowing eyes, standing alert, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "lizard",
+   "kind": "otomo",
+   "name": "トカゲ",
+   "category": "ground",
+   "element": "fire",
+   "prompt": "lizard monster, green scales, long tail, glowing eyes, crawling pose, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "snake",
+   "kind": "otomo",
+   "name": "蛇",
+   "category": "ground",
+   "element": "dark",
+   "prompt": "snake monster, coiled green body, raised head, glowing eyes, fangs, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "bear",
+   "kind": "otomo",
+   "name": "熊",
+   "category": "ground",
+   "element": "fire",
+   "prompt": "big brown bear monster, thick fur, powerful arms, glowing eyes, standing on all fours, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "fox",
+   "kind": "otomo",
+   "name": "狐",
+   "category": "ground",
+   "element": "fire",
+   "prompt": "fox monster, orange fur, big bushy tail, glowing eyes, elegant stance, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "octopus",
+   "kind": "otomo",
+   "name": "タコ",
+   "category": "aquatic",
+   "element": "water",
+   "prompt": "octopus monster, blue-purple round head, eight curling tentacles, glowing eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "goldfish",
+   "kind": "otomo",
+   "name": "金魚",
+   "category": "aquatic",
+   "element": "water",
+   "prompt": "goldfish monster, orange fan tail, flowing fins, glowing eyes, floating, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "koi",
+   "kind": "otomo",
+   "name": "錦鯉",
+   "category": "aquatic",
+   "element": "water",
+   "prompt": "koi carp monster, white and red pattern scales, whiskers, glowing eyes, swimming, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "frog",
+   "kind": "otomo",
+   "name": "カエル",
+   "category": "aquatic",
+   "element": "water",
+   "prompt": "frog monster, green body with spots, big glowing eyes, crouching, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "jellyfish",
+   "kind": "otomo",
+   "name": "クラゲ",
+   "category": "aquatic",
+   "element": "electric",
+   "prompt": "jellyfish monster, translucent electric blue bell with trailing tentacles, glowing core, floating, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "shark",
+   "kind": "otomo",
+   "name": "サメ",
+   "category": "aquatic",
+   "element": "water",
+   "prompt": "shark monster, gray blue body, sharp teeth, glowing eyes, dorsal fin, swimming, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "owl",
+   "kind": "otomo",
+   "name": "フクロウ",
+   "category": "bird",
+   "element": "dark",
+   "prompt": "owl monster, brown feathers, big round glowing eyes, perched on a branch, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "crow",
+   "kind": "otomo",
+   "name": "カラス",
+   "category": "bird",
+   "element": "dark",
+   "prompt": "crow monster, black glossy feathers, sharp beak, glowing red eyes, perched, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "hawk",
+   "kind": "otomo",
+   "name": "鷹",
+   "category": "bird",
+   "element": "electric",
+   "prompt": "hawk monster, brown and white feathers, sharp talons, glowing eyes, wings half spread, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "bat",
+   "kind": "otomo",
+   "name": "コウモリ",
+   "category": "bird",
+   "element": "dark",
+   "prompt": "bat monster, dark purple wings spread, small fangs, glowing eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "penguin",
+   "kind": "otomo",
+   "name": "ペンギン",
+   "category": "bird",
+   "element": "water",
+   "prompt": "penguin monster, black and white body, small flippers, glowing eyes, standing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "spider",
+   "kind": "otomo",
+   "name": "蜘蛛",
+   "category": "insect",
+   "element": "dark",
+   "prompt": "purple spider monster, angular segmented body with clearly separated head thorax and abdomen sections, exactly eight legs, glowing yellow eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "butterfly",
+   "kind": "otomo",
+   "name": "蝶",
+   "category": "insect",
+   "element": "electric",
+   "prompt": "butterfly monster, large blue and gold wings with eye patterns, glowing body, hovering, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "centipede",
+   "kind": "otomo",
+   "name": "ムカデ",
+   "category": "insect",
+   "element": "dark",
+   "prompt": "centipede monster, long segmented dark red body, many legs, glowing eyes, coiled, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "bee",
+   "kind": "otomo",
+   "name": "ハチ",
+   "category": "insect",
+   "element": "electric",
+   "prompt": "giant bee monster, yellow and black striped body, translucent wings, stinger, glowing eyes, hovering, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "ryu_western",
+   "kind": "otomo",
+   "name": "竜",
+   "category": "legendary",
+   "element": "fire",
+   "prompt": "western dragon, dark red scales, large bat wings, horns, glowing eyes, standing proud, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "ryu_eastern",
+   "kind": "otomo",
+   "name": "龍",
+   "category": "legendary",
+   "element": "water",
+   "prompt": "eastern serpentine dragon, long blue scaled body coiling, whiskers, antlers, glowing eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "dragon",
+   "kind": "otomo",
+   "name": "ドラゴン",
+   "category": "legendary",
+   "element": "fire",
+   "prompt": "cool dragon sitting upright on its hind legs, crimson red scales with light belly, sharp horns, large wings spread behind, narrow slanted glowing yellow eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "phoenix",
+   "kind": "otomo",
+   "name": "フェニックス",
+   "category": "legendary",
+   "element": "fire",
+   "prompt": "majestic phoenix firebird, wings half spread, flowing flame tail feathers, orange red and gold plumage, sharp beak, glowing eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "pegasus",
+   "kind": "otomo",
+   "name": "ペガサス",
+   "category": "legendary",
+   "element": "electric",
+   "prompt": "white pegasus winged horse, large feathered wings, flowing mane, glowing blue eyes, rearing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "cerberus",
+   "kind": "otomo",
+   "name": "ケルベロス",
+   "category": "legendary",
+   "element": "dark",
+   "prompt": "cerberus three-headed black hound, red glowing eyes, fangs, flames from mouths, standing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "fenrir",
+   "kind": "otomo",
+   "name": "フェンリル",
+   "category": "legendary",
+   "element": "dark",
+   "prompt": "fenrir giant wolf, silver gray fur, thick mane, glowing blue eyes, fangs bared, chains on legs, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "griffon",
+   "kind": "otomo",
+   "name": "グリフォン",
+   "category": "legendary",
+   "element": "electric",
+   "prompt": "griffon, eagle head and wings with golden feathers, lion body, glowing eyes, standing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "kirin",
+   "kind": "otomo",
+   "name": "麒麟",
+   "category": "legendary",
+   "element": "electric",
+   "prompt": "kirin chinese unicorn, scaled body with flame mane, single horn, golden hooves, glowing eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "unicorn",
+   "kind": "otomo",
+   "name": "ユニコーン",
+   "category": "legendary",
+   "element": "water",
+   "prompt": "unicorn, white coat, long spiral horn, flowing rainbow mane, glowing eyes, standing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "leviathan",
+   "kind": "otomo",
+   "name": "リヴァイアサン",
+   "category": "legendary",
+   "element": "water",
+   "prompt": "leviathan sea serpent, huge dark blue scaled body coiling, fins, glowing eyes, water splashes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "bahamut",
+   "kind": "otomo",
+   "name": "バハムート",
+   "category": "legendary",
+   "element": "dark",
+   "prompt": "bahamut colossal black dragon, silver armored scales, huge wings, glowing purple eyes, standing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "behemoth",
+   "kind": "otomo",
+   "name": "ベヒーモス",
+   "category": "legendary",
+   "element": "fire",
+   "prompt": "behemoth giant beast, massive horned body, thick gray-brown hide, tusks, glowing orange eyes, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "hydra",
+   "kind": "otomo",
+   "name": "ヒュドラ",
+   "category": "legendary",
+   "element": "water",
+   "prompt": "hydra with three snake-like dragon heads, green scaled body, glowing eyes, coiled, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "medjed",
+   "kind": "otomo",
+   "name": "メジェド",
+   "category": "legendary",
+   "element": "dark",
+   "prompt": "medjed egyptian ghost, tall white sheet-like body with only two glowing eyes, floating, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "cthulhu",
+   "kind": "otomo",
+   "name": "クトゥルフ",
+   "category": "mythic",
+   "element": "water",
+   "prompt": "cthulhu, green scaled body with tentacled octopus head, small bat wings, glowing eyes, standing, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "azathoth",
+   "kind": "otomo",
+   "name": "アザトース",
+   "category": "mythic",
+   "element": "dark",
+   "prompt": "azathoth cosmic chaos blob, swirling dark purple mass with many glowing eyes and tendrils, floating, full body, facing right",
+   "size": 64
+  },
+  {
+   "id": "nyarlathotep",
+   "kind": "otomo",
+   "name": "ニャルラトホテプ",
+   "category": "mythic",
+   "element": "dark",
+   "prompt": "nyarlathotep, tall black robed figure with no face, glowing red crescent eye, tendrils from the cloak, full body, facing right",
+   "size": 64
+  }
+ ]
+}
