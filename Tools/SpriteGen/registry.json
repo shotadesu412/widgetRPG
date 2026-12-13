@@ -16,13 +16,13 @@
     {
       "id": "swordsman",
       "kind": "job",
-      "prompt": "fantasy RPG hero swordsman, messy bangs hanging over the eyes hiding them completely, only a small mouth visible, short brown hair, long blue cape, light steel breastplate over a tunic, longsword, brave heroic standing pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG hero swordsman, long messy bangs hanging over the face hiding the eyes, only a small mouth visible, short blonde hair, tanned skin, dark purple cape over the shoulders, dark steel pauldrons and gauntlets, dark trousers and boots, holding a huge greatsword vertical with the tip resting on the ground in front of him, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
       "id": "sage",
       "kind": "job",
-      "prompt": "fantasy RPG sage, modest white and tan robe with simple gold trim, cloth veil covering the lower face, eyes hidden in shadow, no facial features, wooden staff held in one hand and a thick open book held in the other hand, no hood, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG sage, elderly wise man, long brown hooded robe with gold trim over a grey-blue tunic, small golden crown whose shadow hides the eyes, long white beard, round gold medallion on the chest, rope belt, no eyes, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
@@ -34,13 +34,13 @@
     {
       "id": "mage",
       "kind": "job",
-      "prompt": "fantasy RPG wizard, deep purple robe, wide pointed hat brim shadowing the eyes, skin-coloured chin and small mouth visible, no eyes, glowing crystal staff, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG witch, very wide-brim dark purple witch hat with pink flowers hiding the whole face, long silver hair, dark navy jacket and dress, small dark satchel, no crow, no eyes, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
       "id": "archer",
       "kind": "job",
-      "prompt": "fantasy RPG archer, large floppy green wide-brim hat with a feather shadowing the eyes, small mouth visible, no eyes, green tunic, one arm is a mechanical prosthetic metal arm, holding a bow, quiver on back, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG archer, simple green outfit, green tunic and green hooded short cloak, brown leather belt and boots, wide-brim green hat pulled low hiding the face and eyes, quiver on back, holding a long bow, no eyes, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
@@ -52,7 +52,7 @@
     {
       "id": "oni",
       "kind": "job",
-      "prompt": "fantasy RPG oni warrior, bare muscular red skin upper body without armor, shoulders and chest exposed, horned white oni mask with fangs, dark armored lower body, spiked iron club, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG oni, big muscular red-skinned ogre with two horns, glowing eyes, wild long hair, bead necklace, bare upper body, dark purple loincloth with a skull ornament, dark baggy trousers, carrying a spiked iron kanabo club resting on one shoulder held with one hand, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
@@ -587,6 +587,10 @@
     "assassin": "assassin_v2",
     "berserker": "berserker_v1",
     "samurai": "samurai_v3",
-    "ninja": "ninja_v3"
+    "ninja": "ninja_v3",
+    "swordsman": "swordsman_v3",
+    "sage": "sage_v4",
+    "mage": "mage_v3",
+    "oni": "oni_v3"
   }
 }
