@@ -16,7 +16,7 @@
     {
       "id": "swordsman",
       "kind": "job",
-      "prompt": "fantasy RPG hero swordsman, long messy blonde bangs hanging over the face hiding the eyes, only a small mouth visible, tanned skin, dark purple cape over the shoulders, dark steel pauldrons, dark trousers and boots, one gloved hand gripping the hilt of a huge greatsword with the blade pointing down and the tip resting on the ground, hand clearly visible on the grip, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG hero swordsman, long messy blonde bangs hanging over the face hiding the eyes, only a small mouth visible, tanned skin, dark purple cape over the shoulders, dark steel pauldrons and gauntlets, dark trousers and boots, a huge greatsword planted vertically point-down in the ground in front of him, his gloved hand firmly gripping the top of the sword hilt just above the crossguard, arm bent resting on the pommel, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
@@ -588,7 +588,7 @@
     "berserker": "berserker_v1",
     "samurai": "samurai_v3",
     "ninja": "ninja_v3",
-    "swordsman": "swordsman_v6",
+    "swordsman": "swordsman_v11",
     "sage": "sage_v8",
     "mage": "mage_v3",
     "oni": "oni_v3",
