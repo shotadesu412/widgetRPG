@@ -16,13 +16,13 @@
     {
       "id": "swordsman",
       "kind": "job",
-      "prompt": "fantasy RPG hero swordsman, long messy bangs hanging over the face hiding the eyes, only a small mouth visible, short blonde hair, tanned skin, dark purple cape over the shoulders, dark steel pauldrons and gauntlets, dark trousers and boots, holding a huge greatsword vertical with the tip resting on the ground in front of him, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG hero swordsman, long messy blonde bangs hanging over the face hiding the eyes, only a small mouth visible, tanned skin, dark purple cape over the shoulders, dark steel pauldrons, dark trousers and boots, one gloved hand gripping the hilt of a huge greatsword with the blade pointing down and the tip resting on the ground, hand clearly visible on the grip, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
       "id": "sage",
       "kind": "job",
-      "prompt": "fantasy RPG sage, elderly wise man, long brown hooded robe with gold trim over a grey-blue tunic, small golden crown whose shadow hides the eyes, long white beard, round gold medallion on the chest, rope belt, no eyes, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG sage, elderly wise man in profile view facing right, long brown hooded robe with gold trim over a grey-blue tunic, small golden crown whose shadow hides the eyes, long white beard, round gold medallion on the chest, rope belt, holding a thick open book in one hand and the other hand gesturing, no eyes, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
@@ -40,7 +40,7 @@
     {
       "id": "archer",
       "kind": "job",
-      "prompt": "fantasy RPG archer, simple green outfit, green tunic and green hooded short cloak, brown leather belt and boots, wide-brim green hat pulled low hiding the face and eyes, quiver on back, holding a long bow, no eyes, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG archer, grey and black outfit, wide-brim cowboy-style dark grey hat with a silver ornament pulled low hiding the eyes, small mouth visible, light grey steel pauldron on one shoulder over a dark grey tunic, short dark red cape, grey greaves over dark boots, quiver of arrows on back, holding a large black recurve bow in front of the body, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
       "size": 64
     },
     {
@@ -588,9 +588,10 @@
     "berserker": "berserker_v1",
     "samurai": "samurai_v3",
     "ninja": "ninja_v3",
-    "swordsman": "swordsman_v3",
-    "sage": "sage_v4",
+    "swordsman": "swordsman_v6",
+    "sage": "sage_v8",
     "mage": "mage_v3",
-    "oni": "oni_v3"
+    "oni": "oni_v3",
+    "archer": "archer_v8"
   }
 }
