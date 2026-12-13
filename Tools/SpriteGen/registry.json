@@ -70,7 +70,7 @@
     {
       "id": "assassin",
       "kind": "job",
-      "prompt": "fantasy RPG assassin, black high-collar leather coat, plain white featureless porcelain mask, short black hair, no hood, twin daggers, crouched low, standing idle pose, full body, small head, 4-head-tall proportions, facing right",
+      "prompt": "fantasy RPG assassin, black high-collar leather coat, black head wrap covering the whole head and hair, the entire face is one completely blank smooth pure white oval mask, no eyes no nose no mouth, twin daggers held low at both sides, crouched low, standing idle pose, full body, small head, 4-head-tall proportions, strict side profile view, whole body turned to the right, seen from the side, head and feet pointing right",
       "size": 64
     },
     {
@@ -584,7 +584,7 @@
     "angel": "angel_v2",
     "akuma": "akuma_v2",
     "monk": "monk_v3",
-    "assassin": "assassin_v2",
+    "assassin": "assassin_v6",
     "berserker": "berserker_v1",
     "samurai": "samurai_v3",
     "ninja": "ninja_v3",
