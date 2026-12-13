@@ -108,6 +108,39 @@ def place_on_canvas(im: Image.Image) -> Image.Image:
     return canvas
 
 
+def place_sequence(frames: list[Image.Image]) -> list[Image.Image]:
+    """アニメ用。全コマの外形(和集合)を基準に、同じ位置ずれで置く(コマごとに揃えると動きが消える)。"""
+    boxes = [f.getbbox() for f in frames]
+    if any(b is None for b in boxes):
+        raise ValueError("透明なコマがあります")
+    x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
+    w, h = x1 - x0, y1 - y0
+    if w > CANVAS or h > CANVAS - BASELINE_MARGIN:
+        raise ValueError(f"動きの範囲が大きすぎます: {w}x{h}(上限 {CANVAS}x{CANVAS - BASELINE_MARGIN})")
+    ox, oy = (CANVAS - w) // 2, CANVAS - BASELINE_MARGIN - h
+    out = []
+    for f in frames:
+        canvas = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
+        piece = f.crop((x0, y0, x1, y1))
+        canvas.paste(piece, (ox, oy), piece)
+        out.append(canvas)
+    return out
+
+
+def process_sequence(frames: list[Image.Image]) -> list[Image.Image]:
+    return place_sequence([remove_specks(remove_background(f)) for f in frames])
+
+
+def pick_frames(available: int, want: int) -> list[int]:
+    """available コマから want コマを等間隔で選ぶ(先頭を含む)。"""
+    if want >= available:
+        return list(range(available))
+    if want == 1:
+        return [0]
+    return [round(i * (available - 1) / (want - 1)) for i in range(want)]
+
+
 def process(im: Image.Image) -> Image.Image:
     return place_on_canvas(remove_specks(remove_background(im)))
 

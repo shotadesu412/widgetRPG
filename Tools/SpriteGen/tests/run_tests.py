@@ -92,5 +92,29 @@ check("全エントリに説明文とサイズがある", all(e.get("prompt") an
 check("職22+オトモ42", sum(e["kind"] == "job" for e in reg["entries"]) == 22
       and sum(e["kind"] == "otomo" for e in reg["entries"]) == 42)
 
+# 9. アニメ: 共通の位置合わせ(コマ間のずれが残る)と等間隔の選択
+a = figure(x0=20, y0=10, w=10, h=30)
+b = figure(x0=24, y0=10, w=10, h=30)  # 4ドット右へ動いた
+seq = imp.place_sequence([a, b])
+ba, bb2 = seq[0].getbbox(), seq[1].getbbox()
+check("動きの差(4ドット)が残る", bb2[0] - ba[0] == 4)
+check("全コマで足元が同じ", ba[3] == bb2[3] == imp.CANVAS - imp.BASELINE_MARGIN)
+check("等間隔に選ぶ", imp.pick_frames(9, 2) == [0, 8] and imp.pick_frames(5, 1) == [0] and imp.pick_frames(3, 4) == [0, 1, 2])
+try:
+    imp.place_sequence([figure(x0=10, y0=0, w=10, h=20), figure(x0=10, y0=44, w=10, h=20)])
+    check("動きの範囲が大きすぎると拒否", False)
+except ValueError:
+    check("動きの範囲が大きすぎると拒否", True)
+
+# 10. 特徴表の抽選: 同じ seed で同じ結果、矛盾する組は出ない
+import roll_traits as rt  # noqa: E402
+tbl = json.loads((Path(__file__).resolve().parent.parent / "traits.json").read_text())
+check("特徴の抽選は seed で再現できる", rt.roll_many(tbl, 4, 3) == rt.roll_many(tbl, 4, 3))
+cands = rt.roll_many(tbl, 30, 1)
+banned = [set(p) for p in tbl["exclude"]]
+check("矛盾する組は出ない", not any(b <= set(c.values()) for c in cands for b in banned))
+check("候補は重複しない", len({tuple(c.items()) for c in cands}) == len(cands))
+check("敵は下書き印つき", all(e.get("draft") for e in reg["entries"] if e["kind"] == "enemy"))
+
 print(f"\n{'全て成功' if not fails else str(fails) + ' 件失敗'}")
 sys.exit(1 if fails else 0)

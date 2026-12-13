@@ -1,0 +1,32 @@
+{
+  "_note": "特徴表。値はすべて【仮の例】で、shota が決めて差し替える前提。軸ごとに1つ選んで説明文に足す。exclude は同時に選べない組(矛盾の引き直し用)",
+  "axes": {
+    "silhouette": [
+      "triangular silhouette with a wide flowing cape",
+      "square, broad-shouldered silhouette",
+      "tall and thin silhouette with an oversized hat",
+      "round, bulky silhouette"
+    ],
+    "asymmetry": [
+      "one arm replaced by a mechanical prosthetic",
+      "one oversized shoulder pauldron only on the left",
+      "a long vertical scar across the face",
+      "one trouser leg torn off at the knee"
+    ],
+    "material": [
+      "patched cloth and rope",
+      "polished brass and leather",
+      "bone and fur",
+      "layered paper talismans"
+    ],
+    "accent_color": [
+      "crimson accents",
+      "teal accents",
+      "mustard yellow accents",
+      "violet accents"
+    ]
+  },
+  "exclude": [
+    ["a long vertical scar across the face", "tall and thin silhouette with an oversized hat"]
+  ]
+}
