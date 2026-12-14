@@ -34,7 +34,8 @@ xcrun devicectl device install app --device 00008140-0012246E3EDA801C \
 ### 検証ツール
 | ツール | 用途 |
 |---|---|
-| `Tools/Playtest/run.sh` | ヘッドレス自動プレイ。`CASUAL=1` で「1日4回起動するプレイヤー」を模擬 |
+| `Tools/Playtest/run.sh` | ヘッドレス自動プレイ。`CASUAL=1` で「1日4回起動」、`ENGAGED=1` で「探索が終わるたびに開く」プレイヤーを模擬(進行ペースの目標はこちらで測る) |
+| `Tools/SoundGen/gen.py` | Stable Audio 2.5 で効果音16種を生成→caf化(キーは `~/.config/stability/key`、1音$0.08) |
 | `Tools/SpriteGen/` | 64×64スプライトの一括生成(予算上限つき)と取り込み。使い方は同フォルダの README.md |
 | `Tools/AssetPipeline/main.py` | AI画像 → ドット絵アセット化(後述)。`analyze --input <dir>` で既存アセットからスタイルプロファイルを解析保存 |
 | ガチャ検証(HTML) | `Tools/`外、claude.aiのアーティファクトとして別途作成済み(確率をフル編集して期待値を試せる版)。アプリ内は `DevGachaView` |
@@ -48,7 +49,10 @@ xcrun devicectl device install app --device 00008140-0012246E3EDA801C \
 
 ## 2. UIの方針
 
-- 暗めのテーマ(紺+金)。**ひらがなを多用せず漢字表記**
+- ダークRPG調(黒鉄+古金)。**ひらがなを多用せず漢字表記**
+  - パネル・ボタン・タブバーは PixelLab 製のゴシックUIキット(`import_ui_gothic.py`)。`UITheme.skin = .cyan` で旧購入パックに戻せる
+  - 見出し・画面タイトル・タブ名・ダメージ数値は **DotGothic16**(SIL OFL、`Shared/Fonts`)。本文はシステムフォント
+  - 効果音は初期オン、ホーム左上のスピーカーで切替
 - 一覧は**横4列のカードグリッド**(キャラ・オトモ・装備・パーティで統一)
 - **タップ=選択/装備、長押し=詳細**(装備・パーティ)
 - パネルはドット絵フレーム(`ui_frame`、9-slice)。`UITheme.usePixelPanelFrame = false` で従来の角丸に戻せる
@@ -193,9 +197,13 @@ xcrun devicectl device install app --device 00008140-0012246E3EDA801C \
 
 ## 5. バランスの現状と課題
 
-計測(`Tools/Playtest/run.sh`):
-- **カジュアル(1日4回起動)で全クリア 約19〜23日**(目標の2〜3週に収まっている)
-- クリア時レベルが推奨曲線にほぼ一致(オーバーレベル問題は解消済み)
+**目標(2026-12-14 合意): 探索が終わるたびに開くプレイで 1日合計1時間・約1か月で全クリア。**
+つまみは `Shared/Core/Balance.swift` に集約(経験値0.15倍・探索3倍・卵3%・孵化1.5/4/8時間 = 提案中の値)。
+
+計測(`ENGAGED=1 Tools/Playtest/run.sh`、7回): 全クリア **中央値30.3日**(24.5〜46.3日)、
+起動 1日17〜19回、操作時間の見積り 1日22〜27分。
+- 敗北率が約85%(負けても失うものがなく、挑んで負けて経験値で押し切る形)。数値ではなく仕組みの問題
+- 同条件でもブレが大きい(オトモの種族の引きと戦闘の乱数)
 
 特殊キャラのヒュドラ戦勝率(各300戦・オトモは蜘蛛/タコ固定):
 
@@ -282,7 +290,11 @@ background_remover → noise → isolate → trim → resize → repair → grou
 | 建物・背景 | 拠点テント・ショップ・ギルド(+人影)・背景 | — |
 | UI | ドット絵フレーム | — |
 | アプリアイコン | 剣士+金枠(`Tools/AssetPipeline` 外・生成スクリプトは未管理) | 1 |
-| BGM・効果音 | **なし** | — |
+| モーション | 基本12職×6状態(待機/通常/スキル/被弾/戦闘不能/必殺)、敵12体(雑魚4状態・ボス5状態)。PixelLab | — |
+| 戦闘エフェクト | 9種(属性5・必殺・回復・状態異常・通常攻撃)。PixelLab VFX(`Tools/SpriteGen/fx`) | — |
+| 戦闘背景 | 黄昏の荒野1枚(没案2枚は `Tools/SpriteGen/bg/alt`) | ステージ別は未定 |
+| 効果音 | 再生基盤のみ。**音源は未生成**(Stable Audio のキー待ち) | 16 |
+| BGM | なし(不要と合意) | — |
 
 命名規則: `<spriteKey>_<state>_<frame>`(例 `swordsman_idle_0`)。
 `spriteKey` は職ID / オトモ種族ID / 敵ID。画像がなければコード描画のプレースホルダーにフォールバックする。
