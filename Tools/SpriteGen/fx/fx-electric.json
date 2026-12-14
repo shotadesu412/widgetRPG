@@ -1,0 +1,287 @@
+{
+ "frames": [
+  {
+   "filename": "fx-electric 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 1.png",
+   "frame": {
+    "x": 70,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 2.png",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 3.png",
+   "frame": {
+    "x": 210,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 4.png",
+   "frame": {
+    "x": 0,
+    "y": 52,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 5.png",
+   "frame": {
+    "x": 70,
+    "y": 52,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 6.png",
+   "frame": {
+    "x": 140,
+    "y": 52,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 7.png",
+   "frame": {
+    "x": 210,
+    "y": 52,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 8.png",
+   "frame": {
+    "x": 0,
+    "y": 104,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  },
+  {
+   "filename": "fx-electric 9.png",
+   "frame": {
+    "x": 70,
+    "y": 104,
+    "w": 70,
+    "h": 52
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 70,
+    "h": 52
+   },
+   "sourceSize": {
+    "w": 70,
+    "h": 52
+   },
+   "pivot": {
+    "x": 0.4,
+    "y": 0.4230769230769231
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "fx-electric.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 280,
+   "h": 156
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 28,
+   "y": 22
+  },
+  "frameTags": [
+   {
+    "name": "fx-electric",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ]
+ }
+}

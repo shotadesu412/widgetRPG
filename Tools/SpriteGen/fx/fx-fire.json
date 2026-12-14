@@ -1,0 +1,339 @@
+{
+ "frames": [
+  {
+   "filename": "fx-fire 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 1.png",
+   "frame": {
+    "x": 73,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 2.png",
+   "frame": {
+    "x": 146,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 3.png",
+   "frame": {
+    "x": 219,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 4.png",
+   "frame": {
+    "x": 0,
+    "y": 69,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 5.png",
+   "frame": {
+    "x": 73,
+    "y": 69,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 6.png",
+   "frame": {
+    "x": 146,
+    "y": 69,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 7.png",
+   "frame": {
+    "x": 219,
+    "y": 69,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 8.png",
+   "frame": {
+    "x": 0,
+    "y": 138,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 9.png",
+   "frame": {
+    "x": 73,
+    "y": 138,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 10.png",
+   "frame": {
+    "x": 146,
+    "y": 138,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  },
+  {
+   "filename": "fx-fire 11.png",
+   "frame": {
+    "x": 219,
+    "y": 138,
+    "w": 73,
+    "h": 69
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 73,
+    "h": 69
+   },
+   "sourceSize": {
+    "w": 73,
+    "h": 69
+   },
+   "pivot": {
+    "x": 0.5616438356164384,
+    "y": 0.463768115942029
+   },
+   "duration": 71
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "fx-fire.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 292,
+   "h": 207
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 41,
+   "y": 32
+  },
+  "frameTags": [
+   {
+    "name": "fx-fire",
+    "from": 0,
+    "to": 11,
+    "direction": "forward"
+   }
+  ]
+ }
+}

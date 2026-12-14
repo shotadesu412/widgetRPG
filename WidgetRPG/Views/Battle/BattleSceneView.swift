@@ -179,6 +179,7 @@ struct FieldUnitView: View {
                 sprite
             }
             .frame(height: spriteHeight)
+            .overlay { effects }
             .overlay(alignment: .top) { floatingNumber }
 
             status
@@ -186,6 +187,20 @@ struct FieldUnitView: View {
         }
         .opacity(unit.isAlive ? 1.0 : 0.35)
         .contentShape(Rectangle())
+    }
+
+    /// 属性ヒット・必殺・回復・状態異常のエフェクト。キャラと同じドットの大きさで、
+    /// 体の中心(水しぶき・光柱は足元)にエフェクトの原点を合わせる
+    private var effects: some View {
+        let dot = spriteHeight / (SpriteAssets.sourceHeight(unit.spriteKey) ?? 64)
+        return ZStack {
+            ForEach(unit.effects) { effect in
+                BattleEffectView(effect: effect, dotPoints: dot)
+                    .offset(y: effect.kind.anchoredAtFeet ? spriteHeight / 2 : 0)
+            }
+        }
+        .frame(width: spriteHeight, height: spriteHeight)
+        .allowsHitTesting(false)
     }
 
     private var sprite: some View {

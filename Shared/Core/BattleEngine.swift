@@ -251,8 +251,19 @@ final class BattleEngine: ObservableObject {
         /// 行動中に足元へ出すスキル名
         var actionLabel: String?
         var actionLabelTimer: Double = 0
-        /// 被弾・回復時に頭上へ出す数値
-        var floating: FloatingNumber?
+        /// 被弾・回復時に頭上へ出す数値。回復の数値が出るときは回復エフェクトも重ねる
+        var floating: FloatingNumber? {
+            didSet {
+                if let f = floating, f.kind == .heal, f.id != oldValue?.id { addEffect(.heal) }
+            }
+        }
+        /// 対象に重ねて再生中のエフェクト(属性ヒット・必殺・回復・状態異常)
+        var effects: [BattleEffect] = []
+
+        mutating func addEffect(_ kind: BattleEffectKind) {
+            effects.removeAll { $0.kind == kind } // 同じ種類は最初から再生し直す
+            effects.append(BattleEffect(kind: kind))
+        }
 
         var isAlive: Bool { hp > 0 }
 
@@ -404,6 +415,10 @@ final class BattleEngine: ObservableObject {
                 units[i].floating!.age += deltaTime
                 if units[i].floating!.age >= units[i].floating!.life { units[i].floating = nil }
             }
+            if !units[i].effects.isEmpty {
+                for j in units[i].effects.indices { units[i].effects[j].age += deltaTime }
+                units[i].effects.removeAll { $0.isFinished }
+            }
         }
     }
 
@@ -511,6 +526,8 @@ final class BattleEngine: ObservableObject {
 
         // 4. 行動本体。足元にスキル名を出す
         if unit.ultimateReady, let ultimate = unit.ultimate {
+            currentHitEffect = .ultimate
+            defer { currentHitEffect = nil }
             unit.slotDamageMul = 1.0 // スロット系パッシブは必殺技に乗らない
             setActionLabel(ultimate.name, on: &unit)
             setTransientState(.ultimate, on: &unit)
@@ -540,7 +557,10 @@ final class BattleEngine: ObservableObject {
                     unit, slotIndex: unit.slotIndex, emptySlotNormal: isEmptySlotNormal)
                 setActionLabel(action.name, on: &unit)
                 setTransientState(action.spriteState, on: &unit)
+                // 通常攻撃は汎用の斬撃、スキルは属性のエフェクト
+                currentHitEffect = action.kind == .normalAttack ? .hit : nil
                 perform(action, by: &unit)
+                currentHitEffect = nil
                 // 供物の選定 ↔ サクリファイス はスロットが交互に変化する
                 toggleAkumaSlot(action, on: &unit)
                 // スロット発動回数で切れる補正(防御の構えなど)を減らす
@@ -826,6 +846,7 @@ final class BattleEngine: ObservableObject {
                     continue
                 }
                 t.ailments.insert(ailment)
+                t.addEffect(.status)
                 updateUnit(t)
                 affected.append(t.name)
             }
@@ -962,6 +983,8 @@ final class BattleEngine: ObservableObject {
 
     /// 直前の攻撃対象からの反撃処理。反撃パッシブ持ちの生存者が確率で通常攻撃を返す
     private var lastHitTargets: [UUID] = []
+    /// 実行中の行動が出すヒットエフェクト(nil = 攻撃側の属性)
+    private var currentHitEffect: BattleEffectKind?
     private func applyCounters(against unit: inout Unit) {
         let targets = lastHitTargets
         lastHitTargets = []
@@ -994,6 +1017,7 @@ final class BattleEngine: ObservableObject {
             for ailment in [Ailment.poison, .speedDown, .attackDown]
             where Int.random(in: 0..<100) < chance && !t.ailments.contains(ailment) {
                 t.ailments.insert(ailment)
+                t.addEffect(.status)
                 inflicted.append(ailment)
             }
             if !inflicted.isEmpty {
@@ -1090,6 +1114,7 @@ final class BattleEngine: ObservableObject {
         }
         target.hp = max(0, target.hp - damage)
         target.floating = FloatingNumber(value: damage, kind: .damage)
+        target.addEffect(currentHitEffect ?? .element(element))
         appendLog("\(fromName)の\(label) → \(target.name)に\(damage)ダメージ\(isCrit ? "(会心!)" : "")")
         lastHitTargets.append(target.id)
 
@@ -1102,6 +1127,7 @@ final class BattleEngine: ObservableObject {
                     appendLog("\(target.name)は\(inflict.label)を耐性で防いだ")
                 } else {
                     target.ailments.insert(inflict)
+                    target.addEffect(.status)
                     appendLog("\(target.name)は\(inflict.label)状態になった!")
                 }
             }

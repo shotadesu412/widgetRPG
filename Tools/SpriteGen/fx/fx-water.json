@@ -1,0 +1,287 @@
+{
+ "frames": [
+  {
+   "filename": "fx-water 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 1.png",
+   "frame": {
+    "x": 96,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 2.png",
+   "frame": {
+    "x": 192,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 3.png",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 4.png",
+   "frame": {
+    "x": 0,
+    "y": 74,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 5.png",
+   "frame": {
+    "x": 96,
+    "y": 74,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 6.png",
+   "frame": {
+    "x": 192,
+    "y": 74,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 7.png",
+   "frame": {
+    "x": 288,
+    "y": 74,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 8.png",
+   "frame": {
+    "x": 0,
+    "y": 148,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "fx-water 9.png",
+   "frame": {
+    "x": 96,
+    "y": 148,
+    "w": 96,
+    "h": 74
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 96,
+    "h": 74
+   },
+   "sourceSize": {
+    "w": 96,
+    "h": 74
+   },
+   "pivot": {
+    "x": 0.5104166666666666,
+    "y": 0.5
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "fx-water.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 384,
+   "h": 222
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 49,
+   "y": 37
+  },
+  "frameTags": [
+   {
+    "name": "fx-water",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ]
+ }
+}
