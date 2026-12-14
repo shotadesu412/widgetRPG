@@ -3,43 +3,36 @@ import SwiftUI
 import UIKit
 #endif
 
-/// キャラ絵のアニメーション状態。1状態につき画像を複数枚差し込める。
+/// キャラ絵のアニメーション状態。1状態につき画像を何枚でも差し込める(連番が途切れたところまで)。
 ///
 /// 画像アセットの命名規則: `<spriteKey>_<state>_<frame>`
-///   例) 剣士の待機2枚 → `swordsman_idle_0`, `swordsman_idle_1`
-///       通常攻撃      → `swordsman_attackNormal_0`
-///       スキル攻撃    → `swordsman_attackSkill_0`
-///       被弾          → `swordsman_hurt_0`
-///       戦闘不能      → `swordsman_down_0`
-///       必殺(2枚)   → `swordsman_ultimate_0`, `swordsman_ultimate_1`
+///   例) 剣士の待機4枚 → `swordsman_idle_0` 〜 `swordsman_idle_3`
+///       通常攻撃8枚   → `swordsman_attackNormal_0` 〜 `_7`
 ///
 /// spriteKey は 職ID(swordsman 等)/ オトモ種族ID / 敵ID。
-/// 画像が無い状態はコード描画のプレースホルダに自動フォールバックする。
+/// 画像が無い状態は近い状態の絵へ、それも無ければコード描画のプレースホルダへフォールバックする。
 enum SpriteState: String, CaseIterable {
-    case idle          // 待機(2枚ループ)
-    case attackNormal  // 通常攻撃(1枚)
-    case attackSkill   // スキル攻撃(1枚)
-    case hurt          // 被弾(1枚)
-    case down          // 戦闘不能(1枚)
-    case ultimate      // 必殺(1〜2枚)
+    case idle          // 待機(ループ)
+    case attackNormal  // 通常攻撃(1回再生)
+    case attackSkill   // スキル攻撃(1回再生)
+    case hurt          // 被弾(1回再生)
+    case down          // 戦闘不能(1回再生して最後のコマで止まる)
+    case ultimate      // 必殺(1回再生)
 
-    /// この状態で探しにいく最大枚数
-    var frameCount: Int {
-        switch self {
-        case .idle, .ultimate: 2
-        default: 1
-        }
-    }
+    /// 探しにいく最大枚数(PixelLab の生成上限に合わせる)
+    static let maxFrames = 16
 
     /// 待機のようにループ再生するか
     var loops: Bool { self == .idle }
 
-    /// 1コマの表示時間(秒)
+    /// 1コマの表示時間(秒)。一時状態は holdDuration の間に再生し切れる速さにする
     var frameDuration: Double {
         switch self {
-        case .idle: 0.5
-        case .ultimate: 0.18
-        default: 0.2
+        case .idle: 0.22
+        case .attackNormal, .attackSkill: 0.06
+        case .ultimate: 0.07
+        case .hurt: 0.08
+        case .down: 0.1
         }
     }
 
@@ -48,7 +41,19 @@ enum SpriteState: String, CaseIterable {
         switch self {
         case .idle, .down: nil
         case .ultimate: 0.6
-        default: 0.35
+        case .attackNormal, .attackSkill: 0.5
+        case .hurt: 0.35
+        }
+    }
+
+    /// この状態の絵が無いときに代わりに使う状態(順に探す)
+    var fallbacks: [SpriteState] {
+        switch self {
+        case .idle: []
+        case .attackNormal: [.idle]
+        case .attackSkill: [.attackNormal, .idle]
+        case .ultimate: [.attackSkill, .attackNormal, .idle]
+        case .hurt, .down: [.idle]
         }
     }
 
@@ -92,18 +97,17 @@ enum SpriteAssets {
         #endif
     }
 
-    /// 指定状態で実在するフレーム画像名の配列。無ければ待機へ、それも無ければ空(=プレースホルダ)。
+    /// 指定状態で実在するフレーム画像名の配列(0番から連番が途切れるまで)。
+    /// 無ければ fallbacks の順に探し、どれも無ければ空(=プレースホルダ)。
     static func frames(for key: String, state: SpriteState) -> [String] {
-        let names = (0..<state.frameCount)
-            .map { imageName(key, state, frame: $0) }
-            .filter { exists($0) }
-        if !names.isEmpty { return names }
-
-        if state != .idle {
-            let idle = (0..<SpriteState.idle.frameCount)
-                .map { imageName(key, .idle, frame: $0) }
-                .filter { exists($0) }
-            if !idle.isEmpty { return idle }
+        for s in [state] + state.fallbacks {
+            var names: [String] = []
+            for i in 0..<SpriteState.maxFrames {
+                let name = imageName(key, s, frame: i)
+                guard exists(name) else { break }
+                names.append(name)
+            }
+            if !names.isEmpty { return names }
         }
         return []
     }
@@ -124,12 +128,16 @@ struct CharacterSpriteView: View {
     /// ウィジェットなど、コマ送りアニメを止めたい場合は false
     var animated = true
 
+    /// 一時状態(攻撃など)を最初のコマから再生するための開始時刻
+    @State private var stateStart = Date()
+
     private var resolvedHeight: CGFloat { height ?? pixelSize * 12 }
 
     var body: some View {
         let frames = SpriteAssets.frames(for: spriteKey, state: state)
         content(frames: frames)
             .scaleEffect(x: flipped ? -1 : 1, y: 1)
+            .onChange(of: state) { _, _ in stateStart = Date() }
     }
 
     @ViewBuilder
@@ -140,6 +148,8 @@ struct CharacterSpriteView: View {
             TimelineView(.periodic(from: .now, by: state.frameDuration)) { ctx in
                 imageView(frames[frameIndex(at: ctx.date, count: frames.count)])
             }
+        } else if !animated, state == .down, let last = frames.last {
+            imageView(last) // 静止表示でも戦闘不能は倒れた姿にする
         } else {
             imageView(frames[0])
         }
@@ -164,8 +174,13 @@ struct CharacterSpriteView: View {
 
     private func frameIndex(at date: Date, count: Int) -> Int {
         guard count > 1 else { return 0 }
-        let step = Int(date.timeIntervalSinceReferenceDate / state.frameDuration)
-        return ((step % count) + count) % count
+        if state.loops {
+            let step = Int(date.timeIntervalSinceReferenceDate / state.frameDuration)
+            return ((step % count) + count) % count
+        }
+        // 1回再生: 状態に入った時刻から進め、最後のコマで止める
+        let step = Int(max(0, date.timeIntervalSince(stateStart)) / state.frameDuration)
+        return min(step, count - 1)
     }
 }
 

@@ -1,4 +1,12 @@
 {
-  "images":[{"idiom":"universal","filename":"akuma_idle_1.png"}],
-  "info":{"author":"xcode","version":1}
+  "images": [
+    {
+      "idiom": "universal",
+      "filename": "akuma_idle_1.png"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
 }
