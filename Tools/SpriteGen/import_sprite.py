@@ -24,6 +24,7 @@ from pathlib import Path
 from PIL import Image
 
 CANVAS = 64
+ALLOWED_CANVAS = (64, 96)  # 96 は大型(ボス・伝説オトモ)のみ
 BASELINE_MARGIN = 2  # 足元と画像の下端の間のドット数
 MIN_BLOB_FRACTION = 0.02  # 最大の塊に対して、これ未満の孤立した塊はノイズとして消す
 HERE = Path(__file__).resolve().parent
@@ -95,7 +96,8 @@ def remove_specks(im: Image.Image) -> Image.Image:
     return im
 
 
-def place_on_canvas(im: Image.Image) -> Image.Image:
+def place_on_canvas(im: Image.Image, size: int = CANVAS) -> Image.Image:
+    CANVAS = size  # noqa: N806(以下の計算は渡されたキャンバス寸法で行う)
     bbox = im.getbbox()
     if bbox is None:
         raise ValueError("透明な画像です(何も描かれていません)")
@@ -108,7 +110,8 @@ def place_on_canvas(im: Image.Image) -> Image.Image:
     return canvas
 
 
-def place_sequence(frames: list[Image.Image]) -> list[Image.Image]:
+def place_sequence(frames: list[Image.Image], size: int = CANVAS) -> list[Image.Image]:
+    CANVAS = size  # noqa: N806
     """アニメ用。全コマの外形(和集合)を基準に、同じ位置ずれで置く(コマごとに揃えると動きが消える)。"""
     boxes = [f.getbbox() for f in frames]
     if any(b is None for b in boxes):
@@ -128,8 +131,8 @@ def place_sequence(frames: list[Image.Image]) -> list[Image.Image]:
     return out
 
 
-def process_sequence(frames: list[Image.Image]) -> list[Image.Image]:
-    return place_sequence([remove_specks(remove_background(f)) for f in frames])
+def process_sequence(frames: list[Image.Image], size: int = CANVAS) -> list[Image.Image]:
+    return place_sequence([remove_specks(remove_background(f)) for f in frames], size)
 
 
 def pick_frames(available: int, want: int) -> list[int]:
@@ -142,7 +145,7 @@ def pick_frames(available: int, want: int) -> list[int]:
 
 
 def process(im: Image.Image) -> Image.Image:
-    return place_on_canvas(remove_specks(remove_background(im)))
+    return place_on_canvas(remove_specks(remove_background(im)), im.size[0])
 
 
 def write_imageset(im: Image.Image, assets: Path, name: str) -> Path:
@@ -162,7 +165,7 @@ def write_imageset(im: Image.Image, assets: Path, name: str) -> Path:
 
 def metrics(im: Image.Image) -> dict:
     bbox = im.getbbox()
-    colors = {p for p in im.getdata() if p[3] > 0}
+    colors = {p for p in im.get_flattened_data() if p[3] > 0} if hasattr(im, "get_flattened_data") else {p for p in im.getdata() if p[3] > 0}
     return {"bbox_w": bbox[2] - bbox[0], "bbox_h": bbox[3] - bbox[1], "colors": len(colors)}
 
 
@@ -177,8 +180,8 @@ def main() -> None:
     args = ap.parse_args()
 
     src = Image.open(args.input)
-    if src.size != (CANVAS, CANVAS):
-        sys.exit(f"{CANVAS}x{CANVAS} の画像のみ対応です(実際: {src.size[0]}x{src.size[1]})")
+    if src.size[0] != src.size[1] or src.size[0] not in ALLOWED_CANVAS:
+        sys.exit(f"64x64 か 96x96 の画像のみ対応です(実際: {src.size[0]}x{src.size[1]})")
     out = process(src)
     m = metrics(out)
     name = f"{args.key}_{args.state}_{args.frame}"

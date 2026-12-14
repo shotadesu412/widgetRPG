@@ -83,6 +83,15 @@ enum SpriteAssets {
         return found
     }
 
+    /// 待機1コマ目の元の高さ(px)。画像が無ければ nil
+    static func sourceHeight(_ key: String) -> CGFloat? {
+        #if canImport(UIKit)
+        UIImage(named: imageName(key, .idle, frame: 0))?.size.height
+        #else
+        nil
+        #endif
+    }
+
     /// 指定状態で実在するフレーム画像名の配列。無ければ待機へ、それも無ければ空(=プレースホルダ)。
     static func frames(for key: String, state: SpriteState) -> [String] {
         let names = (0..<state.frameCount)

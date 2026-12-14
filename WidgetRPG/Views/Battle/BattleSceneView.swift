@@ -59,17 +59,24 @@ struct BattleSceneView: View {
         GeometryReader { geo in
             ZStack {
                 ForEach(Array(engine.allies.enumerated()), id: \.element.id) { i, unit in
-                    FieldUnitView(unit: unit, spriteHeight: unit.isMainCharacter ? 104 : 80)
+                    FieldUnitView(unit: unit, spriteHeight: Self.fieldHeight(for: unit.spriteKey))
                         .position(Self.slot(i, of: engine.allies.count, ally: true, in: geo.size))
                         .onTapGesture { quickDetailID = unit.id }
                 }
                 ForEach(Array(engine.enemies.enumerated()), id: \.element.id) { i, unit in
-                    FieldUnitView(unit: unit, spriteHeight: engine.enemies.count == 1 ? 128 : 88)
+                    FieldUnitView(unit: unit, spriteHeight: Self.fieldHeight(for: unit.spriteKey))
                         .position(Self.slot(i, of: engine.enemies.count, ally: false, in: geo.size))
                 }
             }
         }
         .frame(maxHeight: .infinity)
+    }
+
+    /// フィールドでは全員の1ドットを同じ大きさ(約1.67pt)にそろえる。
+    /// 64×64 の絵は約107pt、96×96 のボスは約160pt になる。絵が無ければ 64 扱い。
+    static let fieldDotPoints: CGFloat = 5.0 / 3.0
+    static func fieldHeight(for spriteKey: String) -> CGFloat {
+        (SpriteAssets.sourceHeight(spriteKey) ?? 64) * fieldDotPoints
     }
 
     /// i 番目(全 n 体)の立ち位置。1体だけなら中央、複数なら上下に等分。

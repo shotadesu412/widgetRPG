@@ -396,7 +396,9 @@ extension BattleEngine {
                 BattleAction(name: "再生", kind: .healFlat(amount: 250, defBuffPct: 20)),
              ],
              ultimate: BattleAction(name: "九頭竜", kind: .damage(pct: 250, target: .allEnemies, inflict: .poison, inflictChance: 50)),
-             ultimateLoops: 2, spriteKey: "hydra",
+             ultimateLoops: 2,
+             // 開発用: DEV_BATTLE_SPRITE で見た目だけ差し替えられる(敵の絵の確認用)
+             spriteKey: ProcessInfo.processInfo.environment["DEV_BATTLE_SPRITE"] ?? "hydra",
              passives: [.lowHPRegen(thresholdPct: 50, amount: 120)])
     }
 

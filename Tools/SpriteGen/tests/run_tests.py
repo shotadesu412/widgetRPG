@@ -88,7 +88,8 @@ with tempfile.TemporaryDirectory() as tmp:
 reg = json.loads((Path(__file__).resolve().parent.parent / "registry.json").read_text())
 ids = [e["id"] for e in reg["entries"]]
 check("IDが重複しない", len(ids) == len(set(ids)))
-check("全エントリに説明文とサイズがある", all(e.get("prompt") and e.get("size") == 64 for e in reg["entries"]))
+check("全エントリに説明文とサイズがある", all(e.get("prompt") and e.get("size") in (64, 96) for e in reg["entries"]))
+check("96は敵だけ", all(e["size"] == 64 for e in reg["entries"] if e["kind"] != "enemy"))
 check("職22+オトモ42", sum(e["kind"] == "job" for e in reg["entries"]) == 22
       and sum(e["kind"] == "otomo" for e in reg["entries"]) == 42)
 
@@ -114,7 +115,14 @@ cands = rt.roll_many(tbl, 30, 1)
 banned = [set(p) for p in tbl["exclude"]]
 check("矛盾する組は出ない", not any(b <= set(c.values()) for c in cands for b in banned))
 check("候補は重複しない", len({tuple(c.items()) for c in cands}) == len(cands))
-check("敵は下書き印つき", all(e.get("draft") for e in reg["entries"] if e["kind"] == "enemy"))
+check("敵は取り込み先の spriteKey を持つ", all(e.get("sprite_key") for e in reg["entries"] if e["kind"] == "enemy"))
+big = Image.new("RGBA", (96, 96), (0, 0, 0, 0))
+for x in range(30, 60):
+    for y in range(5, 90):
+        big.putpixel((x, y), (200, 40, 40, 255))
+placed = imp.process(big)
+check("96キャンバスの取り込み(足元を合わせ、寸法は96のまま)",
+      placed.size == (96, 96) and placed.getbbox()[3] == 96 - imp.BASELINE_MARGIN)
 
 print(f"\n{'全て成功' if not fails else str(fails) + ' 件失敗'}")
 sys.exit(1 if fails else 0)

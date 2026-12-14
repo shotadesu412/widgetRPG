@@ -526,58 +526,86 @@
     {
       "id": "goblin",
       "kind": "enemy",
-      "name": "ゴブリン",
-      "draft": true,
-      "prompt": "small green goblin with a rusty dagger and ragged loincloth, big pointed ears, glowing yellow eyes, hunched aggressive stance, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, hunched goblin scavenger wearing a cracked bone mask over its face with glowing yellow eyes through the eye holes, patchwork leather hood, rusty hooked sickle, rope belt hung with small skulls and trinkets, grey-green skin, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "goblin"
     },
     {
       "id": "demon",
       "kind": "enemy",
-      "name": "悪魔(敵)",
-      "draft": true,
-      "prompt": "imp-like lesser demon, dark purple skin, small curved horns, bat wings, glowing red eyes, barbed tail, snarling crouched stance, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, lesser demon imp with charred black skin and glowing ember cracks, one broken horn, tattered membranous wings, glowing red eyes, long barbed tail, crouched, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "demon"
     },
     {
       "id": "golem",
       "kind": "enemy",
-      "name": "ゴーレム",
-      "draft": true,
-      "prompt": "stone golem made of stacked moss-covered boulders, glowing blue rune cracks and glowing blue eyes, huge fists, heavy standing stance, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, ancient ruin golem made of dark carved temple stones bound with rusted chains, cracked stone face with one glowing blue rune eye, moss, heavy stone fists, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "golem"
     },
     {
       "id": "cyclops",
       "kind": "enemy",
-      "name": "サイクロプス",
-      "draft": true,
-      "prompt": "muscular one-eyed cyclops giant, single large glowing orange eye, rough hide kilt, wooden tree-trunk club, standing pose, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, gaunt cyclops butcher with one huge glowing orange eye, stitched leather apron with dark stains, rusty meat cleaver, hunched tall body, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "cyclops"
     },
     {
       "id": "ogre",
       "kind": "enemy",
-      "name": "オーガ",
-      "draft": true,
-      "prompt": "hulking green-grey ogre with a big belly and tusks, glowing red eyes, spiked iron club, tattered fur armor, standing pose, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, hulking ogre warlord wearing a rusted iron bucket helmet with glowing red eyes in the slit, tusks, chains wrapped around the arms, spiked iron club, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "ogre"
     },
     {
       "id": "giant",
       "kind": "enemy",
-      "name": "ジャイアント",
-      "draft": true,
-      "prompt": "frost giant, blue-grey skin, braided white beard, fur cloak, huge stone hammer, glowing pale blue eyes, standing pose, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, frost giant hermit, blue-grey skin, frozen white beard with icicles, tattered fur cloak, huge stone hammer, pale glowing blue eyes, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "giant"
+    },
+    {
+      "id": "wyvern",
+      "kind": "enemy",
+      "prompt": "dark fantasy RPG monster, dark wyvern with tattered leathery wings, bony spines, dark green scales, glowing yellow eyes, long tail with a stinger, full body, side view, facing right",
+      "size": 64,
+      "sprite_key": "wyvern"
+    },
+    {
+      "id": "dragon_enemy",
+      "kind": "enemy",
+      "prompt": "dark fantasy RPG monster, ancient black and red dragon with cracked obsidian scales and glowing lava veins, torn wings, horned crown, glowing orange eyes, standing on four legs, full body, side view, facing right",
+      "size": 96,
+      "sprite_key": "dragon"
+    },
+    {
+      "id": "cthulhu_enemy",
+      "kind": "enemy",
+      "prompt": "dark fantasy RPG monster, colossal octopus-headed sea god with writhing face tentacles, dark green slimy skin with barnacles, small bat wings, glowing cyan eyes, long claws, hunched, full body, side view, facing right",
+      "size": 96,
+      "sprite_key": "cthulhu"
+    },
+    {
+      "id": "nyarlathotep_enemy",
+      "kind": "enemy",
+      "prompt": "dark fantasy RPG monster, faceless dark pharaoh, tall thin figure in black and gold egyptian robes and headdress, the face is a black void with three glowing red eyes, shadow tentacles rising from the back, full body, side view, facing right",
+      "size": 96,
+      "sprite_key": "nyarlathotep"
+    },
+    {
+      "id": "azathoth_enemy",
+      "kind": "enemy",
+      "prompt": "dark fantasy RPG monster, chaotic cosmic horror, a floating mass of dark purple flesh covered in many glowing eyes and fanged mouths, swirling tentacles, star-like sparks around it, full body, side view, facing right",
+      "size": 96,
+      "sprite_key": "azathoth"
     },
     {
       "id": "necronomicon",
       "kind": "enemy",
-      "name": "ネクロノミコン",
-      "draft": true,
-      "prompt": "floating cursed ancient book with a leather cover and a single glowing green eye, chains, pages fluttering, ghostly green flames, full body, facing right",
-      "size": 64
+      "prompt": "dark fantasy RPG monster, floating cursed grimoire bound in pale stitched leather, a single glowing green eye on the cover, rusted chains wrapped around it, ghostly green flames, torn pages fluttering, full body, side view, facing right",
+      "size": 96,
+      "sprite_key": "necronomicon"
     }
   ],
   "approved": {
@@ -592,6 +620,18 @@
     "sage": "sage_v8",
     "mage": "mage_v3",
     "oni": "oni_v3",
-    "archer": "archer_v8"
+    "archer": "archer_v8",
+    "goblin": "goblin_v1",
+    "demon": "demon_v1",
+    "golem": "golem_v1",
+    "cyclops": "cyclops_v1",
+    "ogre": "ogre_v1",
+    "giant": "giant_v1",
+    "wyvern": "wyvern_v1",
+    "dragon_enemy": "dragon_enemy_v1",
+    "cthulhu_enemy": "cthulhu_enemy_v1",
+    "nyarlathotep_enemy": "nyarlathotep_enemy_v1",
+    "azathoth_enemy": "azathoth_enemy_v1",
+    "necronomicon": "necronomicon_v2"
   }
 }
