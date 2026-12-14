@@ -172,13 +172,9 @@ struct PlaceholderSpriteView: View {
             .offset(x: offsetX, y: state == .down ? pixelSize * 2 : 0)
             .scaleEffect(state == .ultimate ? 1.15 : 1.0)
             .opacity(state == .down ? 0.4 : 1.0)
-            .overlay {
-                if state == .hurt {
-                    Palette.danger.opacity(0.45).blendMode(.plusLighter)
-                } else if state == .ultimate {
-                    Palette.accent.opacity(0.35).blendMode(.plusLighter)
-                }
-            }
+            // 重ね塗りだと透明部分まで四角く染まるので、乗算で絵の部分だけ染める
+            .colorMultiply(state == .hurt ? Color(red: 1.0, green: 0.55, blue: 0.55)
+                           : state == .ultimate ? Color(red: 0.7, green: 1.0, blue: 1.0) : .white)
     }
 
     private var offsetX: CGFloat {

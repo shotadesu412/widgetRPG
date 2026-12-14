@@ -288,6 +288,10 @@ final class GameViewModel: ObservableObject {
             data.partyCharacterIDs.remove(at: index)
         } else if data.partyCharacterIDs.count < AppConstants.maxPartyCharacters {
             data.partyCharacterIDs.append(character.id)
+        } else {
+            // 枠が埋まっていれば入れ替える(メインキャラは1人なので、選んだキャラに交代)
+            data.partyCharacterIDs.removeFirst()
+            data.partyCharacterIDs.append(character.id)
         }
         save()
     }

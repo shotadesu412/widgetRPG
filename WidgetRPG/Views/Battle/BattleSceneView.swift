@@ -20,32 +20,17 @@ struct BattleSceneView: View {
     private let timer = Timer.publish(every: 0.05, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
+        ZStack(alignment: .top) {
+            BattleFieldBackground()
+                .ignoresSafeArea()
 
-            HStack(alignment: .top, spacing: 12) {
-                VStack(spacing: 10) {
-                    ForEach(engine.allies) { unit in
-                        // 味方をタップで簡易詳細
-                        BattleUnitView(unit: unit, alignLeft: true)
-                            .onTapGesture { quickDetailID = unit.id }
-                    }
-                }
-                .frame(maxWidth: .infinity)
-
-                VStack(spacing: 10) {
-                    ForEach(engine.enemies) { unit in
-                        BattleUnitView(unit: unit, alignLeft: false)
-                    }
-                }
-                .frame(maxWidth: .infinity)
+            VStack(spacing: 0) {
+                header
+                field
+                battleLog
+                resultFooter
             }
-            .padding()
-
-            battleLog
-            resultFooter
         }
-        .background(Palette.background)
         .onAppear {
             // 開発用: DEV_QUICK=1 で開戦2.5秒後に簡易詳細を自動表示(スクショ確認用)
             if ProcessInfo.processInfo.environment["DEV_QUICK"] == "1" {
@@ -68,6 +53,34 @@ struct BattleSceneView: View {
         }
     }
 
+    /// 味方を左、敵を右に、フィールドへ直接並べる(カードは使わない)。
+    /// 縦に等間隔で置き、横は1体ごとに少しずらして奥行きを出す。
+    private var field: some View {
+        GeometryReader { geo in
+            ZStack {
+                ForEach(Array(engine.allies.enumerated()), id: \.element.id) { i, unit in
+                    FieldUnitView(unit: unit, spriteHeight: unit.isMainCharacter ? 104 : 80)
+                        .position(Self.slot(i, of: engine.allies.count, ally: true, in: geo.size))
+                        .onTapGesture { quickDetailID = unit.id }
+                }
+                ForEach(Array(engine.enemies.enumerated()), id: \.element.id) { i, unit in
+                    FieldUnitView(unit: unit, spriteHeight: engine.enemies.count == 1 ? 128 : 88)
+                        .position(Self.slot(i, of: engine.enemies.count, ally: false, in: geo.size))
+                }
+            }
+        }
+        .frame(maxHeight: .infinity)
+    }
+
+    /// i 番目(全 n 体)の立ち位置。1体だけなら中央、複数なら上下に等分。
+    static func slot(_ i: Int, of n: Int, ally: Bool, in size: CGSize) -> CGPoint {
+        let top = size.height * 0.16, bottom = size.height * 0.86
+        let y = n <= 1 ? (top + bottom) / 2 : top + (bottom - top) * CGFloat(i) / CGFloat(n - 1)
+        let stagger: CGFloat = (i % 2 == 0 ? -1 : 1) * size.width * 0.05
+        let x = (ally ? size.width * 0.27 : size.width * 0.73) + (n <= 1 ? 0 : (ally ? stagger : -stagger))
+        return CGPoint(x: x, y: y)
+    }
+
     private var header: some View {
         HStack {
             Text(title)
@@ -80,8 +93,9 @@ struct BattleSceneView: View {
                     .foregroundStyle(Palette.textSecondary)
             }
         }
-        .padding()
-        .background(Palette.panel)
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+        .background(Palette.background.opacity(0.75))
     }
 
     private var battleLog: some View {
@@ -98,7 +112,8 @@ struct BattleSceneView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal)
             }
-            .frame(height: 150)
+            .frame(height: 64)
+            .background(Palette.background.opacity(0.75))
             .onChange(of: engine.log.count) { _, count in
                 withAnimation { proxy.scrollTo(count - 1, anchor: .bottom) }
             }
@@ -140,113 +155,75 @@ struct BattleSceneView: View {
     }
 }
 
-/// 戦闘中のユニット表示(HPバー・ATBゲージ・スロット状況・毒表示)
-struct BattleUnitView: View {
+/// フィールドに立つユニット。足元に影、その下に名前・HP・ATB・スロット・スキル名。
+/// 被弾/回復の数値は頭上に浮かべる。
+struct FieldUnitView: View {
     let unit: BattleEngine.Unit
-    let alignLeft: Bool
+    /// 画像アセット時の表示高さ(1ドット=整数pxに丸められる)
+    let spriteHeight: CGFloat
 
     var body: some View {
-        VStack(alignment: alignLeft ? .leading : .trailing, spacing: 4) {
-            HStack {
-                if alignLeft {
-                    sprite
-                    info
-                } else {
-                    info
-                    sprite
-                }
+        VStack(spacing: 3) {
+            ZStack(alignment: .bottom) {
+                Ellipse()
+                    .fill(.black.opacity(0.35))
+                    .frame(width: spriteHeight * 0.7, height: spriteHeight * 0.14)
+                    .offset(y: spriteHeight * 0.04)
+                sprite
             }
+            .frame(height: spriteHeight)
+            .overlay(alignment: .top) { floatingNumber }
 
-            hpBar
-            atbBar
-            if unit.isAlly { slotRow }
-            // 行動ごとにキャラの下へスキル名を表示(高さは固定して揺れを防ぐ)
-            actionLabel
+            status
+                .frame(width: 118)
         }
-        .padding(8)
-        .background(
-            RoundedRectangle(cornerRadius: 8)
-                .fill(Palette.panel)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8)
-                        .stroke(Palette.poison, lineWidth: unit.poisoned ? 1.5 : 0)
-                )
-        )
         .opacity(unit.isAlive ? 1.0 : 0.35)
-        // 被弾・回復の数値をキャラの上に浮かべる
-        .overlay(alignment: .top) { floatingNumber }
-    }
-
-    @ViewBuilder
-    private var actionLabel: some View {
-        Text(unit.actionLabel ?? " ")
-            .font(.system(size: 10, weight: .bold))
-            .foregroundStyle(Palette.accent)
-            .lineLimit(1)
-            .frame(maxWidth: .infinity, alignment: .center)
-            .opacity(unit.actionLabel == nil ? 0 : 1)
-    }
-
-    @ViewBuilder
-    private var floatingNumber: some View {
-        if let f = unit.floating {
-            let progress = f.age / f.life
-            Text(text(for: f))
-                .font(.system(size: 17, weight: .heavy))
-                .foregroundStyle(color(for: f.kind))
-                .shadow(color: .black.opacity(0.8), radius: 1, x: 0, y: 1)
-                .offset(y: -14 - CGFloat(progress) * 26)
-                .opacity(1.0 - progress)
-        }
-    }
-
-    private func text(for f: FloatingNumber) -> String {
-        f.kind == .heal ? "+\(f.value)" : "\(f.value)"
-    }
-
-    private func color(for kind: FloatingNumber.Kind) -> Color {
-        switch kind {
-        case .damage: .white
-        case .heal: Palette.hpGreen
-        case .poison: Palette.poison
-        }
+        .contentShape(Rectangle())
     }
 
     private var sprite: some View {
         CharacterSpriteView(spriteKey: unit.spriteKey, state: unit.visualState,
-                            pixelSize: 4, flipped: !alignLeft)
+                            pixelSize: max(3, (spriteHeight / 16).rounded()),
+                            height: spriteHeight, flipped: !unit.isAlly)
             .animation(.easeInOut(duration: 0.12), value: unit.visualState)
-            // 毒のときは紫に染める
-            .overlay {
-                if unit.poisoned {
-                    Palette.poison.opacity(0.45).blendMode(.plusLighter)
-                        .allowsHitTesting(false)
-                }
-            }
+            // 毒のときは紫に染める(重ね塗りだと透明部分まで四角く染まるので乗算にする)
+            .colorMultiply(unit.poisoned ? Color(red: 0.85, green: 0.6, blue: 1.0) : .white)
     }
 
-    private var info: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(unit.name)
-                .font(.caption.bold())
-                .foregroundStyle(unit.hasAilment ? Palette.poison : Palette.textPrimary)
-                .lineLimit(1)
-            // 状態異常バッジ(毒・洗脳・火傷・逆光・弱体化・攻撃低下・速度低下)
-            if unit.hasAilment {
-                HStack(spacing: 2) {
-                    ForEach(unit.ailmentList, id: \.self) { ailment in
-                        Text(ailment.label)
-                            .font(.system(size: 7).bold())
-                            .padding(.horizontal, 3).padding(.vertical, 1)
-                            .background(Capsule().fill(badgeColor(ailment)))
-                            .foregroundStyle(.white)
-                            .lineLimit(1)
-                    }
+    private var status: some View {
+        VStack(spacing: 2) {
+            HStack(spacing: 3) {
+                Text(unit.name)
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(unit.hasAilment ? Palette.poison : Palette.textPrimary)
+                    .lineLimit(1)
+                ForEach(unit.ailmentList, id: \.self) { ailment in
+                    Text(ailment.label)
+                        .font(.system(size: 7).bold())
+                        .padding(.horizontal, 2).padding(.vertical, 1)
+                        .background(Capsule().fill(badgeColor(ailment)))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
                 }
             }
-            Text("HP \(unit.hp)/\(unit.maxHP)")
-                .font(.system(size: 9))
-                .foregroundStyle(Palette.textSecondary)
+            bar(value: Double(unit.hp) / Double(max(unit.maxHP, 1)),
+                color: unit.poisoned ? Palette.poison : Palette.hpGreen, height: 6)
+            bar(value: min(unit.gauge, 1.0), color: Palette.atbColor(progress: unit.gauge), height: 3)
+            if unit.isAlly { slotRow }
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 4)
+        .background(RoundedRectangle(cornerRadius: 6).fill(.black.opacity(0.45)))
+        // 行動ごとにスキル名を足元へ(高さは確保しておき、出入りで揺れないようにする)
+        .overlay(alignment: .bottom) {
+            Text(unit.actionLabel ?? " ")
+                .font(.system(size: 11, weight: .heavy))
+                .foregroundStyle(Palette.accent)
+                .shadow(color: .black, radius: 1, x: 0, y: 1)
+                .lineLimit(1)
+                .fixedSize()
+                .offset(y: 16)
+                .opacity(unit.actionLabel == nil ? 0 : 1)
         }
     }
 
@@ -260,28 +237,14 @@ struct BattleUnitView: View {
         }
     }
 
-    private var hpBar: some View {
+    private func bar(value: Double, color: Color, height: CGFloat) -> some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Palette.background)
-                Capsule()
-                    .fill(unit.poisoned ? Palette.poison : Palette.hpGreen)
-                    .frame(width: geo.size.width * CGFloat(unit.hp) / CGFloat(max(unit.maxHP, 1)))
+                Capsule().fill(.black.opacity(0.6))
+                Capsule().fill(color).frame(width: geo.size.width * CGFloat(max(0, value)))
             }
         }
-        .frame(height: 5)
-    }
-
-    private var atbBar: some View {
-        GeometryReader { geo in
-            ZStack(alignment: .leading) {
-                Capsule().fill(Palette.background)
-                Capsule()
-                    .fill(Palette.atbColor(progress: unit.gauge))
-                    .frame(width: geo.size.width * CGFloat(min(unit.gauge, 1.0)))
-            }
-        }
-        .frame(height: 4)
+        .frame(height: height)
     }
 
     private var slotRow: some View {
@@ -289,12 +252,43 @@ struct BattleUnitView: View {
             ForEach(unit.slots.indices, id: \.self) { index in
                 Circle()
                     .fill(index == unit.slotIndex ? Palette.accent : Palette.panelBorder)
-                    .frame(width: 6, height: 6)
+                    .frame(width: 5, height: 5)
             }
             if unit.ultimate != nil {
                 Text("必殺 \(unit.loops)/\(unit.ultimateLoops)")
                     .font(.system(size: 8))
                     .foregroundStyle(unit.ultimateReady ? Palette.danger : Palette.textSecondary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var floatingNumber: some View {
+        if let f = unit.floating {
+            let progress = f.age / f.life
+            Text(f.kind == .heal ? "+\(f.value)" : "\(f.value)")
+                .font(.system(size: 20, weight: .heavy))
+                .foregroundStyle(f.kind == .heal ? Palette.hpGreen : f.kind == .poison ? Palette.poison : .white)
+                .shadow(color: .black.opacity(0.9), radius: 1, x: 0, y: 1)
+                .offset(y: -10 - CGFloat(progress) * 26)
+                .opacity(1.0 - progress)
+        }
+    }
+}
+
+/// 戦闘フィールドの仮背景(ステージ背景の絵ができるまでのコード描画)。
+/// 夜明け前の空と草地。キャラが暗めなので地面は中明度にしている。
+struct BattleFieldBackground: View {
+    var body: some View {
+        GeometryReader { geo in
+            VStack(spacing: 0) {
+                LinearGradient(colors: [Color(red: 0.10, green: 0.13, blue: 0.25),
+                                        Color(red: 0.27, green: 0.33, blue: 0.48)],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: geo.size.height * 0.22)
+                LinearGradient(colors: [Color(red: 0.30, green: 0.42, blue: 0.30),
+                                        Color(red: 0.20, green: 0.30, blue: 0.22)],
+                               startPoint: .top, endPoint: .bottom)
             }
         }
     }
