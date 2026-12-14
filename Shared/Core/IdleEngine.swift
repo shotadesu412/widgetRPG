@@ -106,8 +106,8 @@ enum IdleEngine {
 
             // 経験値は毎分たまる(推奨レベル依存)。
             // ボス発見後は放置されないよう本来の30%に減少
-            let baseExp = Int.random(in: 4...8) + dungeon.recommendedLevel * 2
-            run.collectedExp += run.bossFound ? Int(Double(baseExp) * 0.3) : baseExp
+            let baseExp = Double(Int.random(in: 4...8) + dungeon.recommendedLevel * 2) * Balance.expRate
+            run.collectedExp += Int((run.bossFound ? baseExp * 0.3 : baseExp).rounded())
 
             // アイテムは10分ごとに1回獲得
             if (baseMinutes + minute) % 10 == 0, dungeon.kind == .stone, let element = dungeon.element {
@@ -131,19 +131,20 @@ enum IdleEngine {
                     appendLog(&run, date: tickDate, message: "\(weapon.name)\(weapon.rarity.stars)を発見した!")
                 }
             } else if (baseMinutes + minute) % 10 == 0 {
-                // 通常の獲得率: 素材40% / コイン43% / 装備10% / 卵7%
+                // 通常の獲得率: 素材40% / 装備10% / 卵(Balance.eggDropPercent) / 残りコイン
                 let roll = Double.random(in: 0..<100)
+                let coinEnd = 90 - Balance.eggDropPercent
                 if roll < 40 {
                     // 素材(潜っているダンジョンが後半ほど量が増える)
                     let amount = Int(Double(Int.random(in: 1...3) + dungeon.recommendedLevel / 4) * materialScale)
                     run.collectedMaterials += amount
                     appendLog(&run, date: tickDate, message: "素材を\(amount)個拾った")
-                } else if roll < 83 {
+                } else if roll < coinEnd {
                     // コイン(潜っているダンジョンが後半ほど量が増える)
                     let amount = Int(Double(Int.random(in: 10...20) + dungeon.recommendedLevel * 3) * coinScale)
                     run.collectedCoins += amount
                     appendLog(&run, date: tickDate, message: "コインを\(amount)枚拾った")
-                } else if roll < 83 + 10 * equipScale {
+                } else if roll < coinEnd + 10 * equipScale {
                     // 装備(星1 80% / 星2 17% / 星3 3%)
                     if Bool.random() {
                         let weapon = ItemFactory.randomWeapon()

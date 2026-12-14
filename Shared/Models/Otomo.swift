@@ -176,12 +176,12 @@ enum EggGrade: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// 孵化時間(普通2時間 / 珍しい5時間 / 伝説10時間)
+    /// 孵化時間(Balance.hatchHours)
     var hatchSeconds: TimeInterval {
         switch self {
-        case .normal: 2 * 3600
-        case .uncommon: 5 * 3600
-        case .legendary: 10 * 3600
+        case .normal: Balance.hatchHours.normal * 3600
+        case .uncommon: Balance.hatchHours.uncommon * 3600
+        case .legendary: Balance.hatchHours.legendary * 3600
         }
     }
 

@@ -18,8 +18,8 @@ enum DungeonCatalog {
                     mapIndex: map,
                     recommendedLevel: recommendedLevel(arc: arc, map: map),
                     // 序盤のマップほど発見確率が高く、発見も早い
-                    bossFindChancePerMinute: max(0.01, 0.10 - Double(map) * 0.005),
-                    guaranteedFindMinutes: 10 + map * 4,
+                    bossFindChancePerMinute: max(0.01, 0.10 - Double(map) * 0.005) / Balance.explorationScale,
+                    guaranteedFindMinutes: Int((Double(10 + map * 4) * Balance.explorationScale).rounded()),
                     bossEnemyID: isLast ? arc.bossEnemyID : midBossID(arc: arc, map: map),
                     // 最終ボスは単騎で登場(調整基準のヒュドラ戦と同条件)
                     mobEnemyIDs: isLast ? [] : ["goblin", "ogre", "demon"]

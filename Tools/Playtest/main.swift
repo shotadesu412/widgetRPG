@@ -39,6 +39,8 @@ struct PlayStats {
     var scouted = 0
     var bossWaitHours: [Double] = []
     var shrineRuns = 0
+    var sessions = 0               // アプリを開いた回数(ENGAGED)
+    var activeSeconds = 0.0        // 操作していた時間の見積り(ENGAGED)
 }
 
 func day() -> Double { now.timeIntervalSince1970 / 86400 }
@@ -206,6 +208,15 @@ let arcs = MainArc.allCases
 /// CASUAL=1: 1日4回(8/12/18/22時)だけアプリを開くプレイヤーを模擬。
 /// 未設定: 発見した瞬間に戦う最適プレイ(理論上の最速)
 let casual = ProcessInfo.processInfo.environment["CASUAL"] == "1"
+/// ENGAGED=1: 「探索が終わるたびに開く」熱心なプレイヤー(合意した目標: 1日合計1時間・1ヶ月で全クリア)。
+/// 7〜24時は、ボス発見・孵化完了のたびにすぐ開く。夜中は朝7時まで開かない。
+/// 1回開くごとに雑務60秒 + 戦闘時間を操作時間として数える
+let engaged = ProcessInfo.processInfo.environment["ENGAGED"] == "1"
+let sessionChoreSeconds = 60.0
+func isAwake() -> Bool {
+    let hour = (day() - floor(day())) * 24
+    return hour >= 7 && hour < 24
+}
 
 func nextMainTarget() -> Dungeon? {
     DungeonCatalog.unlocked(mainProgress: data.mainProgress).first { $0.kind == .main }
@@ -247,9 +258,49 @@ func manageScout() {
     }
 }
 
-note("プレイ開始: \(data.characters[0].displayName) / モード=\(casual ? "カジュアル(1日4回)" : "最適プレイ")")
+note("プレイ開始: \(data.characters[0].displayName) / モード=\(engaged ? "熱心(探索終了ごと)" : casual ? "カジュアル(1日4回)" : "最適プレイ")")
 
-if casual {
+if engaged {
+    var started = false
+    engagedLoop: while day() < maxDays {
+        now = now.addingTimeInterval(TimeInterval(tickMinutes * 60))
+        IdleEngine.process(&data, now: now)
+        let eggReady = data.incubatingEgg?.isReady(now: now) == true
+        let bossFound = data.activeRun?.bossFound == true
+        guard isAwake(), !started || bossFound || eggReady || data.activeRun == nil else { continue }
+        started = true
+        stats.sessions += 1
+        stats.activeSeconds += sessionChoreSeconds
+        manageEggs()
+        manageFusion()
+        manageShop()
+        manageScout()
+        manageEvolution()
+        manageEquipment()
+        if let run = data.activeRun, run.bossFound {
+            let dungeon = run.dungeon()
+            let before = stats.battleSeconds.count
+            let win = fightBoss(dungeon: dungeon)
+            if stats.battleSeconds.count > before { stats.activeSeconds += stats.battleSeconds.last! }
+            IdleEngine.settleRun(&data, bossDefeated: win)
+            if win {
+                stats.mapClearDay[dungeon.id] = day()
+                stats.levelAtClear[dungeon.id] = data.characters[mainCharIndex()].level
+                if dungeon.mapIndex == MainArc.mapsPerArc {
+                    note("★系統クリア: \(dungeon.name) Lv\(data.characters[mainCharIndex()].level)")
+                }
+            }
+            data.activeRun = nil
+        }
+        if data.activeRun == nil {
+            guard let target = nextTarget() else {
+                note("メイン全クリア!")
+                break engagedLoop
+            }
+            data.activeRun = DungeonRun(dungeonID: target.id, now: now)
+        }
+    }
+} else if casual {
     let checkHours: [Double] = [8, 12, 18, 22]
     while day() < maxDays {
         // 次のチェック時刻まで時間を送る
@@ -342,6 +393,9 @@ for line in log { print(line) }
 print("\n================ 統計 ================")
 let hero = data.characters[mainCharIndex()]
 print("経過: \(String(format: "%.1f", day()))日 / 最終Lv\(hero.level)(\(hero.displayName))")
+let heroWeapon = data.weapons.first { $0.id == hero.weaponID }
+let heroArmor = data.armors.first { $0.id == hero.armorID }
+print("装備: \(heroWeapon.map { "\($0.name)\($0.rarity.stars)+\($0.upgradeLevel)" } ?? "なし") / \(heroArmor.map { "\($0.name)\($0.rarity.stars)+\($0.upgradeLevel)" } ?? "なし")")
 print("戦闘: \(stats.battles)回(敗北\(stats.defeats)回)")
 if !stats.battleSeconds.isEmpty {
     let sorted = stats.battleSeconds.sorted()
@@ -367,6 +421,10 @@ print("経済: コイン残\(data.coins)(消費\(stats.coinsSpent)) 素材残\(d
 if !stats.bossWaitHours.isEmpty {
     let avg = stats.bossWaitHours.reduce(0,+) / Double(stats.bossWaitHours.count)
     print("ボス発見→挑戦の平均待ち: \(String(format: "%.1f", avg))時間(自動探索は発見後5時間まで)")
+}
+if engaged {
+    let days = max(day(), 0.01)
+    print("起動: 1日平均\(String(format: "%.1f", Double(stats.sessions) / days))回 / 操作時間 1日平均\(String(format: "%.0f", stats.activeSeconds / days / 60))分")
 }
 print("スカウト成功: \(stats.scouted)人 / 祠に潜った回数: \(stats.shrineRuns)")
 print("オトモ: \(data.otomos.count)体 合成\(stats.fusions)回 パーティ=\(data.partyOtomos.map { "\($0.displayName)\($0.rarity.stars)Lv\($0.level)" }.joined(separator: ","))")
