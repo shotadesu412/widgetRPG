@@ -41,7 +41,10 @@ struct BattleSceneView: View {
         }
         .onReceive(timer) { _ in
             guard running, engine.result == nil, quickDetailID == nil else { return }
+            let before = Set((engine.allies + engine.enemies).flatMap { $0.effects.map(\.id) })
+            let aliveBefore = Set((engine.allies + engine.enemies).filter(\.isAlive).map(\.id))
             engine.tick(deltaTime: 0.05)
+            playSounds(effectsBefore: before, aliveBefore: aliveBefore)
         }
         .sheet(isPresented: Binding(
             get: { quickDetailID != nil },
@@ -50,6 +53,22 @@ struct BattleSceneView: View {
             if let id = quickDetailID {
                 BattleQuickDetailView(engine: engine, selectedID: id)
             }
+        }
+    }
+
+    /// 1ティックで新しく出たエフェクト・倒れたユニット・決着に合わせて効果音を鳴らす
+    private func playSounds(effectsBefore: Set<UUID>, aliveBefore: Set<UUID>) {
+        let sounds = SoundPlayer.shared
+        var played = Set<BattleEffectKind>()
+        for unit in (engine.allies + engine.enemies) {
+            for effect in unit.effects where !effectsBefore.contains(effect.id) && !played.contains(effect.kind) {
+                played.insert(effect.kind)
+                sounds.play(SoundPlayer.Sound(effect: effect.kind))
+            }
+            if aliveBefore.contains(unit.id), !unit.isAlive { sounds.play(.down, volume: 0.8) }
+        }
+        if let result = engine.result {
+            sounds.play(result == .victory ? .victory : .defeat)
         }
     }
 

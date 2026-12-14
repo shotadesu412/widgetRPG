@@ -10,6 +10,8 @@ struct HomeView: View {
     @State private var showDevGacha = false
     @State private var showDevEgg = false
     @State private var showDevSettings = false
+    /// 効果音のオン/オフ(初期オン。SoundPlayer と同じキー)
+    @AppStorage(SoundPlayer.enabledKey) private var soundOn = true
     @State private var showDevWidget = false
 
     var body: some View {
@@ -44,6 +46,16 @@ struct HomeView: View {
             .navigationTitle(UITheme.useVillageHome ? "" : "拠点")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        soundOn.toggle()
+                        if soundOn { SoundPlayer.shared.play(.uiConfirm) }
+                    } label: {
+                        Image(systemName: soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                    }
+                    .tint(Palette.accent)
+                    .accessibilityLabel(soundOn ? "効果音をオフにする" : "効果音をオンにする")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     // 開発用ツール
                     Menu {
