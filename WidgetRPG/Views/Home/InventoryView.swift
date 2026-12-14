@@ -24,8 +24,7 @@ struct InventoryView: View {
     private var itemsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("素材・アイテム")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             HStack {
                 Image(systemName: "cube.fill")
                     .foregroundStyle(Palette.textSecondary)
@@ -56,8 +55,7 @@ struct InventoryView: View {
     private var stonesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("属性石(キャラの進化に使用)")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             ForEach(Element.allCases) { element in
                 HStack {
                     Image(systemName: element.symbolName)
@@ -79,8 +77,7 @@ struct InventoryView: View {
     private var equipmentSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("装備")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             EquipmentGridView()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

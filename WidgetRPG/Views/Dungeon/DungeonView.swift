@@ -34,8 +34,7 @@ struct DungeonListView: View {
                     if !dungeons.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(kind.label)
-                                .font(.headline)
-                                .foregroundStyle(Palette.accent)
+                                .sectionHeading()
                             ForEach(Array(dungeons.enumerated()), id: \.element.id) { index, dungeon in
                                 if index > 0 {
                                     Divider().overlay(Palette.panelBorder)
@@ -149,8 +148,7 @@ struct ActiveRunView: View {
                     // 収集状況(ボス捜索中も自動収集)
                     VStack(alignment: .leading, spacing: 6) {
                         Text("収集品")
-                            .font(.headline)
-                            .foregroundStyle(Palette.accent)
+                            .sectionHeading()
                         HStack(spacing: 16) {
                             Label("\(run.collectedCoins)", systemImage: "circle.circle.fill")
                             Label("\(run.collectedExp)", systemImage: "arrow.up.circle.fill")
@@ -165,8 +163,7 @@ struct ActiveRunView: View {
                     // 探索ログ
                     VStack(alignment: .leading, spacing: 4) {
                         Text("探索ログ")
-                            .font(.headline)
-                            .foregroundStyle(Palette.accent)
+                            .sectionHeading()
                         if run.log.isEmpty {
                             Text("まだ報告はない……")
                                 .font(.caption)

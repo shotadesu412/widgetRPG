@@ -51,8 +51,7 @@ struct DevBattleView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     Text("戦う味方を選ぶ")
-                        .font(.headline)
-                        .foregroundStyle(Palette.accent)
+                        .sectionHeading()
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                     ForEach(roster) { ally in

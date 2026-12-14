@@ -163,8 +163,7 @@ struct HomeView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("持ち物")
-                        .font(.headline)
-                        .foregroundStyle(Palette.accent)
+                        .sectionHeading()
                     Text("武器 \(game.data.weapons.count) / 防具 \(game.data.armors.count) / 素材 \(game.data.materials)")
                         .font(.caption)
                         .foregroundStyle(Palette.textSecondary)
@@ -236,8 +235,7 @@ struct ShopSection: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("ショップ")
-                    .font(.headline)
-                    .foregroundStyle(Palette.accent)
+                    .sectionHeading()
                 Spacer()
                 Text("次回入荷 \(game.data.shop.nextRefresh.formatted(date: .omitted, time: .shortened))")
                     .font(.caption2)
@@ -330,8 +328,7 @@ struct GuildSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("ギルド")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
 
             if game.data.guild.visitors.isEmpty {
                 Text("新たな来訪者はいない(すべてのキャラが仲間になっている)")

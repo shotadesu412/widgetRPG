@@ -110,8 +110,7 @@ struct BattleSceneView: View {
     private var header: some View {
         HStack {
             Text(title)
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             Spacer()
             if engine.result == nil {
                 Button("逃げる") { onExit() }
@@ -252,9 +251,15 @@ struct FieldUnitView: View {
             bar(value: min(unit.gauge, 1.0), color: Palette.atbColor(progress: unit.gauge), height: 3)
             if unit.isAlly { slotRow }
         }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 4)
-        .background(RoundedRectangle(cornerRadius: 6).fill(.black.opacity(0.45)))
+        .padding(.horizontal, UITheme.skin == .gothic ? 9 : 6)
+        .padding(.vertical, UITheme.skin == .gothic ? 7 : 4)
+        .background {
+            if UITheme.skin == .gothic {
+                UIPack.panelThin.opacity(0.92)
+            } else {
+                RoundedRectangle(cornerRadius: 6).fill(.black.opacity(0.45))
+            }
+        }
         // 行動ごとにスキル名を足元へ(高さは確保しておき、出入りで揺れないようにする)
         .overlay(alignment: .bottom) {
             Text(unit.actionLabel ?? " ")
@@ -308,29 +313,44 @@ struct FieldUnitView: View {
         if let f = unit.floating {
             let progress = f.age / f.life
             Text(f.kind == .heal ? "+\(f.value)" : "\(f.value)")
-                .font(.system(size: 20, weight: .heavy))
+                .font(.heading(22))
                 .foregroundStyle(f.kind == .heal ? Palette.hpGreen : f.kind == .poison ? Palette.poison : .white)
-                .shadow(color: .black.opacity(0.9), radius: 1, x: 0, y: 1)
+                // 明るい背景(雲・空)でも読めるよう、四方に黒い縁を付ける
+                .shadow(color: .black, radius: 0, x: 1.5, y: 0)
+                .shadow(color: .black, radius: 0, x: -1.5, y: 0)
+                .shadow(color: .black, radius: 0, x: 0, y: 1.5)
+                .shadow(color: .black, radius: 0, x: 0, y: -1.5)
                 .offset(y: -10 - CGFloat(progress) * 26)
                 .opacity(1.0 - progress)
         }
     }
 }
 
-/// 戦闘フィールドの仮背景(ステージ背景の絵ができるまでのコード描画)。
-/// 夜明け前の空と草地。キャラが暗めなので地面は中明度にしている。
+/// 戦闘フィールドの背景(黄昏の荒野。ドット絵を下揃えで敷き、上の余りは空の色で埋める)
 struct BattleFieldBackground: View {
+    @Environment(\.displayScale) private var displayScale
+    /// 背景画像(PixelLab 製、Tools/SpriteGen/bg。没案は bg/alt)
+    private let imageName = "battle_bg_moor"
+    private let sourceWidth: CGFloat = 240
+    private let sourceHeight: CGFloat = 400
+    /// 画像の最上段(空)の色。画面が画像より縦長なぶんはこの色で埋める
+    private let skyColor = Color(red: 87 / 255, green: 77 / 255, blue: 122 / 255)
+
     var body: some View {
         GeometryReader { geo in
-            VStack(spacing: 0) {
-                LinearGradient(colors: [Color(red: 0.10, green: 0.13, blue: 0.25),
-                                        Color(red: 0.27, green: 0.33, blue: 0.48)],
-                               startPoint: .top, endPoint: .bottom)
-                    .frame(height: geo.size.height * 0.22)
-                LinearGradient(colors: [Color(red: 0.30, green: 0.42, blue: 0.30),
-                                        Color(red: 0.20, green: 0.30, blue: 0.22)],
-                               startPoint: .top, endPoint: .bottom)
+            // 横幅に合わせつつ 1ドット=整数px に丸める(キャラのドットとほぼ同じ大きさになる)
+            let width = PixelSnap.size(source: sourceWidth, target: geo.size.width, displayScale: displayScale)
+            let height = width * sourceHeight / sourceWidth
+            ZStack(alignment: .bottom) {
+                skyColor
+                Image(imageName)
+                    .resizable()
+                    .interpolation(.none)
+                    .frame(width: width, height: height)
+                // 手前を少し沈めて、ユニットと数値を背景から浮かせる
+                LinearGradient(colors: [.clear, .black.opacity(0.35)], startPoint: .center, endPoint: .bottom)
             }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
     }
 }

@@ -28,6 +28,9 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIUserInterfaceStyle: Dark
+        # 見出し用のドット絵フォント(SIL OFL。ライセンスは Shared/Fonts/DotGothic16-OFL.txt)
+        UIAppFonts:
+          - DotGothic16-Regular.ttf
     entitlements:
       path: WidgetRPG/WidgetRPG.entitlements
       properties:
@@ -52,6 +55,8 @@ targets:
         CFBundleDisplayName: ウィジェットRPG
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        UIAppFonts:
+          - DotGothic16-Regular.ttf
     entitlements:
       path: WidgetRPGWidget/WidgetRPGWidget.entitlements
       properties:

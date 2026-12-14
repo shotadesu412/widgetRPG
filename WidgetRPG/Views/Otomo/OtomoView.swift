@@ -32,8 +32,7 @@ struct OtomoView: View {
     private var incubatorSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("孵化器")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
 
             if let egg = game.data.incubatingEgg {
                 HStack(spacing: 14) {
@@ -79,8 +78,7 @@ struct OtomoView: View {
         let waiting = game.data.eggs.filter { !$0.isIncubating }
         return VStack(alignment: .leading, spacing: 10) {
             Text("卵(\(waiting.count))")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
 
             if waiting.isEmpty {
                 Text("卵は持っていない。ダンジョンやショップで手に入る")
@@ -104,8 +102,7 @@ struct OtomoView: View {
     private var otomoSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("オトモ一覧")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
 
             if game.data.otomos.isEmpty {
                 Text("まだオトモがいない。卵を孵化させよう")

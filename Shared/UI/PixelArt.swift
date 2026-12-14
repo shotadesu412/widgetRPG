@@ -192,11 +192,13 @@ struct StarsView: View {
         }
     }
 
+    private var starFull: String { UITheme.skin == .gothic ? "ui_gothic_star_full" : "ui_pack_star_full" }
+
     var body: some View {
         if UITheme.panelStyle == .assetPack {
             HStack(spacing: 1) {
                 ForEach(0..<3, id: \.self) { i in
-                    PixelArtImage(name: i < filled ? "ui_pack_star_full" : "ui_pack_star_empty",
+                    PixelArtImage(name: i < filled ? starFull : "ui_pack_star_empty",
                                   targetWidth: starWidth)
                 }
             }

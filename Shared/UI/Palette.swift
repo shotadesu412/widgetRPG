@@ -1,13 +1,22 @@
 import SwiftUI
 
-/// 暗めのダークファンタジー基調の配色(紺 + シアン)。
-/// 強調色は購入UIパック(Blue テーマ)の枠線 #00DCFF に合わせている
+/// 暗めのダークファンタジー基調の配色。
+/// スキン(UITheme.skin)で強調色が変わる: ゴシック=古びた金 / シアン=購入UIパックの #00DCFF
 enum Palette {
-    static let background = Color(red: 0.08, green: 0.09, blue: 0.13)
-    static let panel = Color(red: 0.13, green: 0.14, blue: 0.20)
-    static let panelBorder = Color(red: 0.20, green: 0.34, blue: 0.44)
-    /// 見出し・強調のシアン。アセットパック(Blue テーマ)の枠線 #00DCFF に合わせている
-    static let accent = Color(red: 0.00, green: 0.86, blue: 1.00)
+    private static var gothic: Bool { UITheme.skin == .gothic }
+    static var background: Color {
+        gothic ? Color(red: 0.06, green: 0.055, blue: 0.075) : Color(red: 0.08, green: 0.09, blue: 0.13)
+    }
+    static var panel: Color {
+        gothic ? Color(red: 0.11, green: 0.10, blue: 0.13) : Color(red: 0.13, green: 0.14, blue: 0.20)
+    }
+    static var panelBorder: Color {
+        gothic ? Color(red: 0.42, green: 0.34, blue: 0.20) : Color(red: 0.20, green: 0.34, blue: 0.44)
+    }
+    /// 見出し・強調色
+    static var accent: Color {
+        gothic ? Color(red: 0.86, green: 0.70, blue: 0.38) : Color(red: 0.00, green: 0.86, blue: 1.00)
+    }
     static let textPrimary = Color(red: 0.92, green: 0.91, blue: 0.88)
     static let textSecondary = Color(red: 0.62, green: 0.63, blue: 0.68)
     static let danger = Color(red: 0.85, green: 0.30, blue: 0.30)
@@ -54,6 +63,12 @@ enum UITheme {
     }
     static let panelStyle: PanelStyle = .assetPack
 
+    /// アセットパック方式のときの絵柄。
+    /// gothic = PixelLab で作った黒鉄+金縁(ダークRPG)。cyan = 購入UIパック(Blue)。
+    /// **合わなければ `.cyan` に戻すだけで前の見た目になる**
+    enum Skin { case gothic, cyan }
+    static let skin: Skin = .gothic
+
     /// ホームを村シーン(建物タップ式)にする。false で従来のリスト表示に戻る
     static let useVillageHome = true
 
@@ -98,22 +113,51 @@ enum UIPack {
     /// 高さ16pt しかないので縦は伸ばさない(上下 cap 0)
     static let barCap       = EdgeInsets(top: 0, leading: 10, bottom: 0, trailing: 10)
 
-    /// 通常のパネル(太めのシアン枠)
-    static var panel: some View { nineSlice("ui_pack_panel", cap: panelCap) }
-    /// 細枠のパネル(枠を細くしたいときの差し替え先)
-    static var panelThin: some View { nineSlice("ui_pack_panel_thin", cap: panelCap) }
+    // ゴシック(PixelLab 製、Tools/SpriteGen/import_ui_gothic.py)の cap。1ドット=1pt で取り込んでいるので
+    // 取り込みスクリプトの値と同じ。四隅の飾りがパネルの角に収まる大きさ
+    static let gothicPanelCap  = inset(28)
+    static let gothicCardCap   = inset(12)
+    static let gothicSlotCap   = inset(13)
+    static let gothicButtonCap = EdgeInsets(top: 12, leading: 18, bottom: 12, trailing: 18)
+    static let gothicBarCap    = EdgeInsets(top: 0, leading: 15, bottom: 0, trailing: 15)
+    static let gothicTabBarCap = EdgeInsets(top: 24, leading: 26, bottom: 24, trailing: 26)
+
+    private static var gothic: Bool { UITheme.skin == .gothic }
+
+    /// 通常のパネル
+    static var panel: some View {
+        gothic ? nineSlice("ui_gothic_panel", cap: gothicPanelCap) : nineSlice("ui_pack_panel", cap: panelCap)
+    }
+    /// 細枠のパネル(一覧のマス・切り替えの選択中)
+    static var panelThin: some View {
+        gothic ? nineSlice("ui_gothic_card", cap: gothicCardCap) : nineSlice("ui_pack_panel_thin", cap: panelCap)
+    }
     /// 一覧のカード(横4列グリッド用)
-    static var card: some View { nineSlice("ui_pack_card", cap: cardCap) }
+    static var card: some View {
+        gothic ? nineSlice("ui_gothic_card", cap: gothicCardCap) : nineSlice("ui_pack_card", cap: cardCap)
+    }
     /// 装備・持ち物のスロット
-    static var slot: some View { nineSlice("ui_pack_slot", cap: slotCap) }
+    static var slot: some View {
+        gothic ? nineSlice("ui_gothic_slot", cap: gothicSlotCap) : nineSlice("ui_pack_slot", cap: slotCap)
+    }
     /// 選択中を示す枠(中央が透明。塗り潰しの GridPanel だと下地の暗さが飛ぶ)
-    static var slotFrame: some View { nineSlice("ui_pack_slot_frame", cap: slotFrameCap) }
+    static var slotFrame: some View {
+        gothic ? nineSlice("ui_gothic_slot_frame", cap: gothicCardCap) : nineSlice("ui_pack_slot_frame", cap: slotFrameCap)
+    }
     /// ボタン
     static func button(pressed: Bool) -> some View {
-        nineSlice(pressed ? "ui_pack_button_pressed" : "ui_pack_button", cap: buttonCap)
+        gothic
+            ? nineSlice(pressed ? "ui_gothic_button_pressed" : "ui_gothic_button", cap: gothicButtonCap)
+            : nineSlice(pressed ? "ui_pack_button_pressed" : "ui_pack_button", cap: buttonCap)
     }
     /// バーの下地(溝)
-    static var barBackground: some View { nineSlice("ui_pack_bar_bg", cap: barCap) }
+    static var barBackground: some View {
+        gothic ? nineSlice("ui_gothic_bar_bg", cap: gothicBarCap) : nineSlice("ui_pack_bar_bg", cap: barCap)
+    }
+    /// 下部タブバーの下地
+    static var tabBar: some View {
+        gothic ? nineSlice("ui_gothic_tabbar", cap: gothicTabBarCap) : nineSlice("ui_pack_panel", cap: panelCap)
+    }
 }
 
 /// 2択以上の切り替え(標準の segmented Picker の置き換え)。
@@ -217,8 +261,9 @@ struct PanelBackground: ViewModifier {
         switch UITheme.panelStyle {
         case .assetPack:
             // 枠が 4pt ぶんあるので、文字が枠に近づきすぎないよう余白を広めに取る
+            // ゴシックは四隅の飾りが大きいので、文字が飾りに掛からないよう余白を広げる
             content
-                .padding(16)
+                .padding(UITheme.skin == .gothic ? 20 : 16)
                 .background(UIPack.panel)
         case .legacyFrame:
             // 自前フレーム: 9-slice(四隅の宝石は固定、辺と内側を伸縮)
@@ -287,5 +332,21 @@ extension View {
     /// 一覧カードの見た目(横4列グリッド)
     func pixelCardStyle(selected: Bool = false) -> some View {
         modifier(PixelCardBackground(selected: selected))
+    }
+}
+
+// MARK: - 見出しフォント
+
+extension Font {
+    /// 見出し用のドット絵フォント(DotGothic16 / SIL OFL)。本文は読みやすさ優先でシステムフォントのまま
+    static func heading(_ size: CGFloat) -> Font {
+        .custom("DotGothic16-Regular", size: size)
+    }
+}
+
+extension View {
+    /// パネルの見出し(ドット絵フォント + 強調色)
+    func sectionHeading(size: CGFloat = 17) -> some View {
+        font(.heading(size)).foregroundStyle(Palette.accent)
     }
 }

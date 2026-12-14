@@ -75,8 +75,7 @@ struct OtomoDetailView: View {
                 // ステータス(個体値込み)
                 VStack(alignment: .leading, spacing: 6) {
                     Text("ステータス(個体値込み)")
-                        .font(.headline)
-                        .foregroundStyle(Palette.accent)
+                        .sectionHeading()
                     statRow("HP", stats.hp, iv: otomo.ivs.hp)
                     statRow("攻撃", stats.attack, iv: otomo.ivs.attack)
                     statRow("防御", stats.defense, iv: otomo.ivs.defense)
@@ -98,8 +97,7 @@ struct OtomoDetailView: View {
                 // スキル詳細(スロット位置つき。空き位置は通常攻撃)
                 VStack(alignment: .leading, spacing: 8) {
                     Text("スキルスロット")
-                        .font(.headline)
-                        .foregroundStyle(Palette.accent)
+                        .sectionHeading()
                     ForEach(0..<otomo.slotCount, id: \.self) { index in
                         HStack(spacing: 8) {
                             Text("\(index + 1)")
@@ -191,8 +189,7 @@ struct OtomoDetailView: View {
         let ready = materials.count >= 2
         return VStack(alignment: .leading, spacing: 6) {
             Text("合成")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             Text("同じ種族・同じ星のオトモを2体消費してレア度を1上げる(スキルは変化しない)")
                 .font(.caption2)
                 .foregroundStyle(Palette.textSecondary)

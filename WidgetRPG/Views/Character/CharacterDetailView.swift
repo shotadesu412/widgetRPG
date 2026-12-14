@@ -76,8 +76,7 @@ struct CharacterDetailView: View {
                 // ステータス
                 VStack(alignment: .leading, spacing: 6) {
                     Text("ステータス(装備込み)")
-                        .font(.headline)
-                        .foregroundStyle(Palette.accent)
+                        .sectionHeading()
                     statRow("HP", stats.hp)
                     statRow("攻撃", stats.attack)
                     statRow("防御", stats.defense)
@@ -126,8 +125,7 @@ struct CharacterDetailView: View {
 
         return VStack(alignment: .leading, spacing: 10) {
             Text("技スロット(3周で必殺技)")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
 
             ForEach(0..<job.slotCount, id: \.self) { index in
                 let weaponSkill = weapon?.skillPositions[index]
@@ -220,8 +218,7 @@ struct CharacterDetailView: View {
     private func passivesSection(_ character: PlayerCharacter) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("パッシブ(Lv30/60/80で習得)")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             if character.passives.isEmpty {
                 Text("なし")
                     .font(.caption)
@@ -253,8 +250,7 @@ struct CharacterDetailView: View {
     private func equipmentSection(_ character: PlayerCharacter) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("装備")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             EquipmentGridView(targetCharacterID: character.id)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

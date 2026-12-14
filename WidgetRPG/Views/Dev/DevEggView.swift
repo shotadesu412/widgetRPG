@@ -68,8 +68,7 @@ struct DevEggView: View {
     private var gradePicker: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("卵の種類")
-                .font(.headline)
-                .foregroundStyle(Palette.accent)
+                .sectionHeading()
             Picker("卵", selection: $grade) {
                 ForEach(EggGrade.allCases) { g in
                     Text(g.label).tag(g)
@@ -165,8 +164,7 @@ struct DevEggView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Text("集計")
-                    .font(.headline)
-                    .foregroundStyle(Palette.accent)
+                    .sectionHeading()
                 Spacer()
                 Text("\(tally.total)回")
                     .font(.subheadline.bold().monospaced())

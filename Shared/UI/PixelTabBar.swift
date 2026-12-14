@@ -26,7 +26,7 @@ struct PixelTabBar: View {
                         Image(systemName: item.symbol)
                             .font(.system(size: 17))
                         Text(item.title)
-                            .font(.system(size: 10, weight: selected ? .bold : .regular))
+                            .font(.heading(10))
                     }
                     .foregroundStyle(selected ? Palette.accent : Palette.textSecondary)
                     .frame(maxWidth: .infinity)
@@ -40,9 +40,9 @@ struct PixelTabBar: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 6)
-        .background(UIPack.panel)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(UIPack.tabBar)
         // ホームインジケータ領域は枠を伸ばさず、下地の色だけで埋める
         // (枠ごと伸ばすと画面外に角が出て、左右に縦線だけが残る)
         .background(Palette.background.ignoresSafeArea(edges: .bottom))

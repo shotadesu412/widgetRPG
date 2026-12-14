@@ -14,8 +14,7 @@ struct DevSettingsView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Toggle(isOn: $zeroWait) {
                             Text("待ち時間ゼロモード")
-                                .font(.headline)
-                                .foregroundStyle(Palette.accent)
+                                .sectionHeading()
                         }
                         .tint(Palette.accent)
                         .onChange(of: zeroWait) { _, newValue in
@@ -39,8 +38,7 @@ struct DevSettingsView: View {
                     // 時間スキップ(経験値・コイン等の蓄積系はこちら)
                     VStack(alignment: .leading, spacing: 8) {
                         Text("時間スキップ")
-                            .font(.headline)
-                            .foregroundStyle(Palette.accent)
+                            .sectionHeading()
                         Text("潜入中の収集(経験値・コイン・素材・ドロップ)を指定時間ぶん即時に進める。孵化・ショップ・ゲリラ期限にも作用する")
                             .font(.caption2)
                             .foregroundStyle(Palette.textSecondary)
